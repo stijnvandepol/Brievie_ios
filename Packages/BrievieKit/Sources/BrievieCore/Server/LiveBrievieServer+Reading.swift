@@ -128,7 +128,8 @@ private extension LingeringLetter {
                     addresseeIDs: letter.autoAddresseeIds
                 ),
                 proposedSender: letter.proposedSender, openDuplicateCount: letter.openDuplicateCount,
-                unread: letter.unread
+                unread: letter.unread,
+                archive: ArchiveAPIFields(letter)
             ),
             days: letter.days ?? 0
         )

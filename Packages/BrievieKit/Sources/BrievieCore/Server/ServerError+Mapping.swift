@@ -20,7 +20,9 @@ extension ServerError {
         // Pairing and address lists only over a CA-pinned connection (host PR #53, security review point 5).
         "pair_at_home",
         // Letter status (host PR #50).
-        "document_not_reviewed", "tasks_changed", "payment_not_confirmed", "task_done", "snooze_after_deadline"
+        "document_not_reviewed", "tasks_changed", "payment_not_confirmed", "task_done", "snooze_after_deadline",
+        // Private letters (host PR #40).
+        "cannot_make_public", "member_not_found"
     ]
 
     /// A non-2xx answer. `code` is the `code` field of the server's `{code, message}` error body.

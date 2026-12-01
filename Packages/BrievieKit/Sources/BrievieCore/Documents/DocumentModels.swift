@@ -42,6 +42,8 @@ public struct DocumentSummary: Equatable, Sendable, Identifiable {
     public let isOverdue: Bool
     /// Until when the letter waits for a reply (when every open task waits).
     public let waitingUntil: CalendarDate?
+    /// Kind, title, end and keep dates, and who may read it (a letter visible to everyone from an older server).
+    public var archive: DocumentArchiveFields
 
     /// "Dubbel?": the letter is in a pair that still waits for a choice.
     public var isPossibleDuplicate: Bool { openDuplicateCount > 0 }
@@ -55,7 +57,8 @@ public struct DocumentSummary: Equatable, Sendable, Identifiable {
         addresseeIDs: [UUID] = [], labelIDs: [UUID] = [], openSuggestionCount: Int = 0,
         confirmedByAI: Bool = false, autoLabelIDs: [UUID] = [], autoAddresseeIDs: [UUID] = [],
         proposedSender: String = "", openDuplicateCount: Int = 0, isUnread: Bool = false,
-        letterStatus: LetterStatus = .none, isOverdue: Bool = false, waitingUntil: CalendarDate? = nil
+        letterStatus: LetterStatus = .none, isOverdue: Bool = false, waitingUntil: CalendarDate? = nil,
+        archive: DocumentArchiveFields = DocumentArchiveFields()
     ) {
         self.id = id
         self.clientID = clientID
@@ -78,7 +81,11 @@ public struct DocumentSummary: Equatable, Sendable, Identifiable {
         self.letterStatus = letterStatus
         self.isOverdue = isOverdue
         self.waitingUntil = waitingUntil
+        self.archive = archive
     }
+
+    /// An own document (not post).
+    public var isOwnDocument: Bool { archive.kind == .document }
 }
 
 /// One value the server proposes for a document, with where it was read and how sure the AI is.
@@ -121,10 +128,14 @@ public struct DocumentDetail: Equatable, Sendable {
     public let tasks: [ConfirmedTask]
     /// The open suggestions for addressees and labels this app knows how to show.
     public let suggestions: [Suggestion]
+    /// "Niet meer privé" is allowed for this member (an addressee, or nobody addressed reads it).
+    public let canMakePublic: Bool
+    public let sharedUserIDs: [UUID]
 
     public init(
         summary: DocumentSummary, failureCode: String, summaryText: String, summaryByAI: Bool,
-        pageTexts: [String], proposals: [Proposal], tasks: [ConfirmedTask], suggestions: [Suggestion] = []
+        pageTexts: [String], proposals: [Proposal], tasks: [ConfirmedTask], suggestions: [Suggestion] = [],
+        canMakePublic: Bool = false, sharedUserIDs: [UUID] = []
     ) {
         self.summary = summary
         self.failureCode = failureCode
@@ -134,6 +145,8 @@ public struct DocumentDetail: Equatable, Sendable {
         self.proposals = proposals
         self.tasks = tasks
         self.suggestions = suggestions
+        self.canMakePublic = canMakePublic
+        self.sharedUserIDs = sharedUserIDs
     }
 }
 
@@ -284,6 +297,14 @@ public protocol DocumentServer: Sendable {
     func setTaskWaiting(_ id: UUID, until: CalendarDate?, in scope: DocumentScope) async throws -> WorkspaceTask
     /// "Uitstellen" until `until` for this member only; `nil` unsnoozes.
     func snoozeTask(_ id: UUID, until: CalendarDate?, in scope: DocumentScope) async throws -> WorkspaceTask
+    /// "Archief" (reviewed letters and own documents, newest first), its filter values, and an own document's edit.
+    func archive(filter: ArchiveFilter, in scope: DocumentScope) async throws -> [DocumentSummary]
+    func archiveFacets(in scope: DocumentScope) async throws -> ArchiveFacets
+    func updateDetails(_ id: UUID, change: DocumentDetailsChange, in scope: DocumentScope) async throws
+        -> DocumentDetail
+    /// "Privé maken" (`isPrivate`) or "Niet meer privé"; the shares become exactly `sharedUserIDs`.
+    func setVisibility(_ id: UUID, isPrivate: Bool, sharedUserIDs: [UUID], in scope: DocumentScope) async throws
+    -> DocumentVisibility
 }
 
 public extension DocumentServer {

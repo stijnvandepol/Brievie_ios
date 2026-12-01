@@ -82,7 +82,8 @@ private extension TrashedDocument {
                 proposedSender: trashed.proposedSender, openDuplicateCount: trashed.openDuplicateCount,
                 letter: LetterStatusFields(
                     letterStatus: trashed.letterStatus, overdue: trashed.overdue, waitingUntil: trashed.waitingUntil
-                )
+                ),
+                archive: ArchiveAPIFields(trashed)
             ),
             trashedAt: trashed.trashedAt, trashedByName: trashed.trashedByName ?? "", purgeAfter: trashed.purgeAfter
         )
