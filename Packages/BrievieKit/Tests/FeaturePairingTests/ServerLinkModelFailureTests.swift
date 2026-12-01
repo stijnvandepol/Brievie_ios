@@ -64,6 +64,27 @@ import Testing
         #expect(fixture.server.proofCalls == 0)
     }
 
+    /// The server's public route refuses both the challenge and the proof with 403 `pair_at_home`.
+    @Test func pairingFromOutsideAsksToPairAtHome() async throws {
+        let model = try await fixture.offered(code: "ABCD-2345")
+
+        fixture.server.challenge = { throw ServerError.other("pair_at_home") }
+        await fixture.submitAndWait(model)
+        #expect(model.presentation == .offer(
+            address: "brievie.example.nl", failure: PairingStrings.pairAtHome, isPairing: false
+        ))
+        #expect(model.code == "ABCD-2345")
+
+        fixture.server.challenge = { StubServer.nonce }
+        fixture.server.proof = { throw ServerError.other("pair_at_home") }
+        await fixture.submitAndWait(model)
+        #expect(model.presentation == .offer(
+            address: "brievie.example.nl", failure: PairingStrings.pairAtHome, isPairing: false
+        ))
+        #expect(PairingStrings.pairAtHome.hasPrefix("Koppel thuis of via je VPN."))
+        fixture.expectNothingStored()
+    }
+
     @Test func diagnosticTextNeverReachesTheUser() async throws {
         fixture.server.proof = { throw ServerError.other("http_503_secret_detail") }
         let model = try await fixture.offered()

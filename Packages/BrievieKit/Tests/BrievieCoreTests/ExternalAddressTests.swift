@@ -117,6 +117,24 @@ import Testing
         #expect(PairingError(pairing: .other("pair_at_home")) == .pairAtHome)
     }
 
+    /// The proof path (link sheet) hits the same 403 on both of its calls.
+    @Test func pairAtHomeIsReadOnTheChallengeAndTheProof() async throws {
+        let server = LiveBrievieServer(configuration: StubURLProtocol.configuration)
+        let body = #"{"code":"pair_at_home","message":"Koppel de app thuis of via VPN"}"#
+        let trust = ServerTrust(caCertificateDER: nil)
+
+        let challengeURL = try StubURLProtocol.serve(.response(status: 403, json: body))
+        await #expect(throws: ServerError.other("pair_at_home")) {
+            try await server.pairingChallenge(at: challengeURL, trust: trust)
+        }
+
+        let proofURL = try StubURLProtocol.serve(.response(status: 403, json: body))
+        let proof = CodeProof(pairingID: UUID(), nonce: String(repeating: "A", count: 43), proof: "x")
+        await #expect(throws: ServerError.other("pair_at_home")) {
+            try await server.pairWithProof(at: proofURL, trust: trust, proof: proof, deviceName: "x")
+        }
+    }
+
     @Test func a403WithoutABrievieBodyStaysAFixedForm() async throws {
         let server = LiveBrievieServer(configuration: StubURLProtocol.configuration)
         let url = try StubURLProtocol.serve(.data(status: 403, contentType: "text/html", body: Data("<p>no</p>".utf8)))

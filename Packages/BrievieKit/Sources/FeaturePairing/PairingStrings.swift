@@ -54,7 +54,7 @@ enum PairingStrings {
     )
     static let pairAtHome = String(
         localized: "pairing.error.pairAtHome",
-        defaultValue: "Koppelen kan alleen thuis of via VPN. Probeer het opnieuw als je thuis bent of VPN aan hebt.",
+        defaultValue: "Koppel thuis of via je VPN. Van buitenaf kan koppelen niet, om je veilig te houden.",
         bundle: .module
     )
     static let generic = String(
