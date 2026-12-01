@@ -393,5 +393,5 @@ extension DocumentStrings {
         .merging(taskEditing) { current, _ in current }.merging(search) { current, _ in current }
         .merging(trash) { current, _ in current }.merging(duplicates) { current, _ in current }
         .merging(navigation) { current, _ in current }.merging(status) { current, _ in current }
-        .merging(privacy) { current, _ in current }
+        .merging(privacy) { current, _ in current }.merging(archiveStrings) { current, _ in current }
 }

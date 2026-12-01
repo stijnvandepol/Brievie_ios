@@ -7,7 +7,8 @@ import Foundation
 public actor UploadQueueStore {
     /// Writes the upload body of a scan to a file; replaceable so tests can simulate a full disk.
     public typealias BodyWriter = @Sendable (
-        _ clientID: UUID, _ pages: [ScannedPage], _ boundary: String, _ maxTextCharacters: Int, _ file: URL
+        _ clientID: UUID, _ pages: [ScannedPage], _ document: OwnDocumentUpload?, _ boundary: String,
+        _ maxTextCharacters: Int, _ file: URL
     ) throws -> Int64
 
     private static let incomingPrefix = ".incoming-"
@@ -25,9 +26,10 @@ public actor UploadQueueStore {
     public init(
         directory: URL,
         limits: UploadLimits = .server,
-        writeBody: @escaping BodyWriter = { clientID, pages, boundary, maxText, file in
+        writeBody: @escaping BodyWriter = { clientID, pages, document, boundary, maxText, file in
             try MultipartBodyWriter.write(
-                clientID: clientID, pages: pages, boundary: boundary, maxTextCharacters: maxText, to: file
+                clientID: clientID, pages: pages, document: document, boundary: boundary,
+                maxTextCharacters: maxText, to: file
             )
         }
     ) {
@@ -63,7 +65,7 @@ public actor UploadQueueStore {
 
     /// Writes the scan to disk as a waiting item. Nothing is left behind when it fails.
     public func enqueue(
-        pages: [ScannedPage], workspaceID: UUID, deviceID: UUID
+        pages: [ScannedPage], workspaceID: UUID, deviceID: UUID, document: OwnDocumentUpload? = nil
     ) throws(UploadQueueError) -> UploadItem {
         guard !pages.isEmpty else { throw .noPages }
         guard pages.count <= limits.maxPages else { throw .tooManyPages }
@@ -78,7 +80,7 @@ public actor UploadQueueStore {
             try prepareDirectory(directory)
             try prepareDirectory(incoming)
             let bodyFile = incoming.appending(path: Self.bodyFileName)
-            let byteCount = try writeBody(id, pages, boundary, limits.maxTextCharacters, bodyFile)
+            let byteCount = try writeBody(id, pages, document, boundary, limits.maxTextCharacters, bodyFile)
             guard byteCount <= limits.maxBodyBytes else {
                 try? files.removeItem(at: incoming)
                 throw UploadQueueError.tooLarge
