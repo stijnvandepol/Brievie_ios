@@ -14,6 +14,13 @@ extension DocumentStrings {
         """,
         bundle: .module
     )
+    /// "Bewaren tot 1 jan 2031. Weet je het zeker?": the document has a keep date (host archive plan).
+    static let trashRetainedFormat = String(
+        localized: "review.trash.retained", defaultValue: "Bewaren tot %@. Weet je het zeker?", bundle: .module
+    )
+    static let trashDocumentQuestion = String(
+        localized: "review.trash.document", defaultValue: "Document verwijderen?", bundle: .module
+    )
     static let trashConfirm = String(
         localized: "review.trash.confirm", defaultValue: "Naar de prullenbak", bundle: .module
     )
@@ -92,6 +99,8 @@ extension DocumentStrings {
         "review.trash.title": trashQuestion,
         "review.trash.message": trashQuestionMessage,
         "review.trash.confirm": trashConfirm,
+        "review.trash.retained": trashRetainedFormat,
+        "review.trash.document": trashDocumentQuestion,
         "review.trash.cancel": trashCancel,
         "review.inTrash": inTrash,
         "documents.undo.trashed": undoTrashed,

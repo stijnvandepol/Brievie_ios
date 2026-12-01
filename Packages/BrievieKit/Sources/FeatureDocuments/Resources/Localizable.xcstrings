@@ -5329,6 +5329,24 @@
         }
       }
     },
+    "review.trash.document": {
+      "comment": "Trash question for an own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the document?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document verwijderen?"
+          }
+        }
+      }
+    },
     "review.trash.message": {
       "comment": "Text of the question before a letter goes to the trash.",
       "extractionState": "manual",
@@ -5343,6 +5361,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "De brief gaat naar de prullenbak. Daar blijft hij 30 dagen. Zo lang kun je hem terugzetten. Daarna wordt hij voorgoed gewist."
+          }
+        }
+      }
+    },
+    "review.trash.retained": {
+      "comment": "Trash question for a document with a keep date. %@ is the date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep until %@. Are you sure?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaren tot %@. Weet je het zeker?"
           }
         }
       }

@@ -307,7 +307,7 @@ private struct TrashQuestion: ViewModifier {
                 if state == .trashed { dismiss() }
             }
             .confirmationDialog(
-                DocumentStrings.trashQuestion, isPresented: $model.asksToTrash, titleVisibility: .visible
+                model.trashQuestion, isPresented: $model.asksToTrash, titleVisibility: .visible
             ) {
                 Button(DocumentStrings.trashConfirm, role: .destructive) { Task { await model.trash() } }
                 Button(DocumentStrings.trashCancel, role: .cancel) {}
