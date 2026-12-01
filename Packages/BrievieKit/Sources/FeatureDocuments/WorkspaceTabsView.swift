@@ -113,6 +113,7 @@ public struct WorkspaceTabsView<Destination: View, Compare: View, Pill: View, Se
         case .inbox: inboxRoot
         case .myPost: myPostRoot
         case .tasks: tasksRoot
+        case .archive: place(.archive)
         case .allPost: place(.allPost)
         case .labels: place(.labels)
         case .trash: place(.trash)
@@ -216,6 +217,13 @@ public struct WorkspaceTabsView<Destination: View, Compare: View, Pill: View, Se
 
     @ViewBuilder private func place(_ place: WorkspaceTabsModel.Place) -> some View {
         switch place {
+        case .archive:
+            ArchiveView(
+                model: screens.archive, scanModel: screens.archiveScan, cameraList: screens.allPost,
+                canAdd: screens.canAddDocuments
+            ) { id in
+                destination(id, screens.allPost)
+            }
         case .allPost:
             DocumentsView(model: screens.allPost, scanModel: screens.allPostScan, warning: nil) { id in
                 destination(id, screens.allPost)
@@ -246,10 +254,13 @@ public struct WorkspaceTabsView<Destination: View, Compare: View, Pill: View, Se
         case .inbox: tabs.badge(for: .inbox)
         case .myPost: tabs.badge(for: .myPost)
         case .tasks: tabs.badge(for: .tasks)
-        case .allPost, .labels, .trash, .settings: nil
+        case .archive, .allPost, .labels, .trash, .settings: nil
         }
     }
+}
 
+/// The words and symbols of the tabs and the sidebar.
+extension WorkspaceTabsView {
     static func title(of tab: WorkspaceTabsModel.Tab) -> String {
         switch tab {
         case .inbox: DocumentStrings.scopeInbox
@@ -273,6 +284,7 @@ public struct WorkspaceTabsView<Destination: View, Compare: View, Pill: View, Se
         case .inbox: DocumentStrings.scopeInbox
         case .myPost: DocumentStrings.scopeMyPost
         case .tasks: DocumentStrings.myTasksTitle
+        case .archive: DocumentStrings.archiveTitle
         case .allPost: DocumentStrings.scopeAll
         case .labels: DocumentStrings.labelsTitle
         case .trash: DocumentStrings.trashTitle
@@ -285,6 +297,7 @@ public struct WorkspaceTabsView<Destination: View, Compare: View, Pill: View, Se
         case .inbox: "tray"
         case .myPost: "envelope"
         case .tasks: "checklist"
+        case .archive: "archivebox"
         case .allPost: "tray.full"
         case .labels: "tag"
         case .trash: "trash"
@@ -301,6 +314,7 @@ struct MoreList: View {
     var body: some View {
         List {
             Section {
+                row(DocumentStrings.archiveTitle, symbol: "archivebox", place: .archive)
                 row(DocumentStrings.scopeAll, symbol: "tray.full", place: .allPost)
                 row(DocumentStrings.labelsTitle, symbol: "tag", place: .labels)
                 if hasTrash {
