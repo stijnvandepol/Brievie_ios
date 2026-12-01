@@ -120,8 +120,7 @@ public struct ArchiveView<Destination: View>: View {
             Button {
                 model.showsFilters = true
             } label: {
-                Label(DocumentStrings.archiveFilters, systemImage: model.filter.isEmpty
-                    ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
+                Label(DocumentStrings.archiveFilters, systemImage: filterSymbol)
             }
             .accessibilityValue(model.filter.isEmpty ? "" : "\(model.filter.count)")
         }
@@ -147,6 +146,11 @@ public struct ArchiveView<Destination: View>: View {
         }
     }
 
+    private var filterSymbol: String {
+        let symbol = "line.3.horizontal.decrease.circle"
+        return model.filter.isEmpty ? symbol : symbol + ".fill"
+    }
+
     private func start(_ pages: [PageSource?]) {
         guard !pages.isEmpty else { return }
         scanModel.start(loaded: pages)
@@ -166,13 +170,18 @@ struct ArchiveRowView: View {
                     .foregroundStyle(.secondary)
             }
             if let expiry = item.expiry {
-                AdaptiveLabel(expiry, systemImage: item.isExpired ? "exclamationmark.triangle.fill" : "calendar")
+                AdaptiveLabel(expiry, systemImage: expirySymbol)
                     .font(.subheadline.weight(item.isExpired ? .semibold : .regular))
                     .foregroundStyle(item.isExpired ? BrievieColor.warning : .secondary)
             }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(item.accessibilityLabel)
+    }
+
+    private var expirySymbol: String {
+        if item.isExpired { return "exclamationmark.triangle.fill" }
+        return "calendar"
     }
 }
 
