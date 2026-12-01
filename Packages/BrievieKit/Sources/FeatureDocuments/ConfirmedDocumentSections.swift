@@ -12,6 +12,30 @@ struct DoneSections: View {
     let onShowQuote: (String) -> Void
 
     var body: some View {
+        if detail.summary.isOwnDocument {
+            if let confirmed { OwnDocumentSection(model: confirmed) }
+        } else {
+            letterSections
+        }
+        if let confirmed {
+            ConfirmedDocumentSections(model: confirmed, onPick: onPick, onShowQuote: onShowQuote)
+            PrivacySection(model: confirmed)
+        } else {
+            Section {
+                if detail.tasks.isEmpty {
+                    Text(DocumentStrings.noTasks)
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(detail.tasks) { task in
+                    ConfirmedTaskRow(task: task) { onShowQuote(task.deadlineQuote) }
+                }
+            } header: {
+                Text(DocumentStrings.tasks)
+            }
+        }
+    }
+
+    @ViewBuilder private var letterSections: some View {
         if let confirmed {
             LetterStatusSection(model: confirmed)
         } else if let badge = LetterStatusWords.badge(for: detail.summary) {
@@ -44,22 +68,6 @@ struct DoneSections: View {
                 }
             }
         }
-        if let confirmed {
-            ConfirmedDocumentSections(model: confirmed, onPick: onPick, onShowQuote: onShowQuote)
-            PrivacySection(model: confirmed)
-        } else {
-            Section {
-                if detail.tasks.isEmpty {
-                    Text(DocumentStrings.noTasks)
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(detail.tasks) { task in
-                    ConfirmedTaskRow(task: task) { onShowQuote(task.deadlineQuote) }
-                }
-            } header: {
-                Text(DocumentStrings.tasks)
-            }
-        }
     }
 }
 
@@ -79,16 +87,23 @@ struct ConfirmedDocumentSections: View {
             actions: model.canEdit ? actions : nil, onShowQuote: onShowQuote,
             automaticAddressees: model.automaticAddresseesNote, automaticLabels: model.automaticLabelsNote
         )
+        // An own document has no tasks of its own; its reminder is in "Mijn taken".
         Section {
-            if model.tasks.isEmpty {
-                Text(DocumentStrings.noTasks)
-                    .foregroundStyle(.secondary)
-            }
-            ForEach(model.tasks) { task in
-                taskRow(task)
+            if model.isOwnDocument && model.tasks.isEmpty {
+                EmptyView()
+            } else {
+                if model.tasks.isEmpty {
+                    Text(DocumentStrings.noTasks)
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(model.tasks) { task in
+                    taskRow(task)
+                }
             }
         } header: {
-            Text(DocumentStrings.confirmedTasks)
+            if !model.isOwnDocument || !model.tasks.isEmpty {
+                Text(DocumentStrings.confirmedTasks)
+            }
         }
         .task { await model.loadCurrentUser() }
     }

@@ -31,6 +31,10 @@ public final class ConfirmedDocumentModel {
     public var privacyQuestion: PrivacyQuestion?
     /// Why the privacy change did not work.
     public internal(set) var privacyError: String?
+    /// An own document's details being edited; `nil` while the sheet is closed.
+    public var detailsDraft: DetailsDraft?
+    /// Why saving the details did not work, shown in the sheet.
+    public internal(set) var detailsError: String?
 
     private enum Change {
         case addressees(Set<UUID>)
