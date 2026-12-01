@@ -58,6 +58,8 @@ extension LiveBrievieServer {
                 throw ServerError(status: 403, code: try? response.body.json.code)
             case let .notFound(response):
                 throw ServerError(status: 404, code: try? response.body.json.code)
+            case let .conflict(response):
+                throw ServerError(status: 409, code: try? response.body.json.code)
             case let .undocumented(status, _):
                 throw ServerError(status: status, code: nil)
             }
