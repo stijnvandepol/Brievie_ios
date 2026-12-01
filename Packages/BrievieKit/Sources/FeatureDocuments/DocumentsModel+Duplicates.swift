@@ -12,10 +12,16 @@ extension DocumentsModel {
         public let second: String
         /// "Lijkt op elkaar voor 92%".
         public let similarity: String
+        /// Each letter's status as in the post list; `nil` from a server without letter status.
+        public var firstBadge: LetterBadge?
+        public var secondBadge: LetterBadge?
 
-        /// What VoiceOver reads for the row: both letters, then how alike they are.
+        /// What VoiceOver reads for the row: each letter with its status, then how alike they are.
         public var accessibilityLabel: String {
-            [first, second, similarity].joined(separator: ". ")
+            let letters = [(first, firstBadge), (second, secondBadge)].map { line, badge in
+                badge.map { "\(line), \($0.accessibilityText)" } ?? line
+            }
+            return (letters + [similarity]).joined(separator: ". ")
         }
     }
 
@@ -72,7 +78,9 @@ extension DocumentsModel {
     private func duplicateRow(for pair: DuplicatePair) -> DuplicateRow {
         DuplicateRow(
             id: pair.id, first: pairLine(pair.first), second: pairLine(pair.second),
-            similarity: String(format: DocumentStrings.duplicateSimilarityFormat, pair.similarity)
+            similarity: String(format: DocumentStrings.duplicateSimilarityFormat, pair.similarity),
+            firstBadge: LetterStatusWords.badge(for: pair.first, locale: locale),
+            secondBadge: LetterStatusWords.badge(for: pair.second, locale: locale)
         )
     }
 

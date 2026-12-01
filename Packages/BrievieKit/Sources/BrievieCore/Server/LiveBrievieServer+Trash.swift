@@ -79,7 +79,10 @@ private extension TrashedDocument {
                     confirmedByAI: trashed.confirmedByAi, labelIDs: trashed.autoLabelIds,
                     addresseeIDs: trashed.autoAddresseeIds
                 ),
-                proposedSender: trashed.proposedSender, openDuplicateCount: trashed.openDuplicateCount
+                proposedSender: trashed.proposedSender, openDuplicateCount: trashed.openDuplicateCount,
+                letter: LetterStatusFields(
+                    letterStatus: trashed.letterStatus, overdue: trashed.overdue, waitingUntil: trashed.waitingUntil
+                )
             ),
             trashedAt: trashed.trashedAt, trashedByName: trashed.trashedByName ?? "", purgeAfter: trashed.purgeAfter
         )

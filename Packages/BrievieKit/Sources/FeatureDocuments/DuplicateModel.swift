@@ -59,6 +59,8 @@ public final class DuplicateModel {
         public let pageLabel: String
         /// "Deze brief houden: brief 1".
         public let keepLabel: String
+        /// The letter's status as in the post list; `nil` from a server without letter status.
+        public var letterBadge: LetterBadge?
     }
 
     public private(set) var state: State = .loading

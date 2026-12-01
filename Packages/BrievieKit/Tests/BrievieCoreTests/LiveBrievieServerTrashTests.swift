@@ -60,6 +60,20 @@ import Testing
         #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer tok")
     }
 
+    @Test func aTrashedLetterKeepsItsLetterStatus() async throws {
+        let json = Self.trashedJSON().replacingOccurrences(
+            of: #""sender":"CAK","#,
+            with: #""sender":"CAK","letter_status":"waiting","overdue":true,"waiting_until":"2026-12-03","#
+        )
+        let url = try StubURLProtocol.serve(.response(status: 200, json: json))
+
+        let trashed = try await server.trash(Self.documentID, in: scope(url))
+
+        #expect(trashed.summary.letterStatus == .waiting)
+        #expect(trashed.summary.isOverdue)
+        #expect(trashed.summary.waitingUntil == CalendarDate(year: 2026, month: 12, day: 3))
+    }
+
     @Test func aTrashAnswerWithoutTrashedByNameIsEmpty() async throws {
         let url = try StubURLProtocol.serve(.response(status: 200, json: Self.trashedJSON(trashedByName: nil)))
 

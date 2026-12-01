@@ -26,6 +26,8 @@ public final class TrashModel {
         public let daysLeftLine: String
         /// VoiceOver's label of "Terugzetten": "Terugzetten: CAK".
         public let restoreLabel: String
+        /// The letter's status as in the post list; `nil` from a server without letter status.
+        public var letterBadge: LetterBadge?
     }
 
     public private(set) var state: State = .loading
@@ -126,7 +128,8 @@ public final class TrashModel {
                 ? String(format: DocumentStrings.trashDeletedFormat, day)
                 : String(format: DocumentStrings.trashDeletedByFormat, day, trashed.trashedByName),
             daysLeftLine: days <= 0 ? DocumentStrings.trashErasedToday : DocumentStrings.trashDaysLeft(days),
-            restoreLabel: String(format: DocumentStrings.trashRestoreLabelFormat, title)
+            restoreLabel: String(format: DocumentStrings.trashRestoreLabelFormat, title),
+            letterBadge: LetterStatusWords.badge(for: summary, locale: locale)
         )
     }
 

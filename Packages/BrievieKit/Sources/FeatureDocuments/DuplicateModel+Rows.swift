@@ -18,7 +18,8 @@ extension DuplicateModel {
                 title: String(format: DocumentStrings.duplicateLetterFormat, number),
                 scanned: String(format: DocumentStrings.duplicateScannedFormat, longDate(summary.createdAt)),
                 pageLabel: String(format: DocumentStrings.duplicateFirstPageFormat, number),
-                keepLabel: String(format: DocumentStrings.duplicateKeepLabelFormat, number)
+                keepLabel: String(format: DocumentStrings.duplicateKeepLabelFormat, number),
+                letterBadge: LetterStatusWords.badge(for: summary, locale: locale)
             )
         }
     }

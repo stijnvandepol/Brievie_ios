@@ -272,8 +272,10 @@ private struct DuplicatesSection<Compare: View>: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(pair.first)
                             .font(.headline)
+                        if let badge = pair.firstBadge { LetterStatusBadge(badge: badge) }
                         Text(pair.second)
                             .font(.headline)
+                        if let badge = pair.secondBadge { LetterStatusBadge(badge: badge) }
                         Text(pair.similarity)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)

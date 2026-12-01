@@ -50,6 +50,29 @@ import Testing
         )
     }
 
+    @Test func rowsCarryTheLetterStatusAsInThePostList() async throws {
+        let open = DocumentSummary(
+            id: UUID(), clientID: UUID(), status: .done, pageCount: 1, createdAt: .distantPast, sender: "CAK",
+            documentType: "", letterDate: nil, letterStatus: .open, isOverdue: true
+        )
+        server.onTrashList { _ in
+            TrashList(items: [
+                TrashedDocument(
+                    summary: open, trashedAt: Self.utc(month: 11, day: 9, hour: 10), trashedByName: "",
+                    purgeAfter: Self.utc(month: 12, day: 9, hour: 10)
+                ),
+                Self.trashed()
+            ])
+        }
+        let model = try model()
+
+        await model.load()
+
+        #expect(model.rows.first?.letterBadge == LetterStatusWords.badge(for: open, locale: Self.dutch))
+        #expect(model.rows.first?.letterBadge?.isOverdue == true)
+        #expect(model.rows.last?.letterBadge == nil)
+    }
+
     @Test func daysLeftCountsCalendarDaysInTheLocalTimeZone() {
         let purge = Self.utc(month: 12, day: 3, hour: 10)
 
