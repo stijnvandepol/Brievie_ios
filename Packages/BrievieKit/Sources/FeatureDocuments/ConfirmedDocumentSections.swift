@@ -46,6 +46,7 @@ struct DoneSections: View {
         }
         if let confirmed {
             ConfirmedDocumentSections(model: confirmed, onPick: onPick, onShowQuote: onShowQuote)
+            PrivacySection(model: confirmed)
         } else {
             Section {
                 if detail.tasks.isEmpty {

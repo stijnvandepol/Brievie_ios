@@ -2755,6 +2755,240 @@
         }
       }
     },
+    "privacy.cancel": {
+      "comment": "Closes the privacy question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleren"
+          }
+        }
+      }
+    },
+    "privacy.error.cannotMakePublic": {
+      "comment": "403 cannot_make_public.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only someone the letter is addressed to can do that."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat kan alleen iemand op wier naam de brief staat."
+          }
+        }
+      }
+    },
+    "privacy.everyone": {
+      "comment": "A letter that is not private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who may see this letter follows the Who sees what settings."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie deze brief mag zien, volgt de instellingen van Wie ziet wat."
+          }
+        }
+      }
+    },
+    "privacy.gone": {
+      "comment": "The member no longer reads the letter after the change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can no longer open this letter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt deze brief nu niet meer openen."
+          }
+        }
+      }
+    },
+    "privacy.header": {
+      "comment": "Header of the section about who may read the letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who can see this?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie kan dit zien?"
+          }
+        }
+      }
+    },
+    "privacy.makePrivate": {
+      "comment": "Button and question on a letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make private"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé maken"
+          }
+        }
+      }
+    },
+    "privacy.makePrivate.message": {
+      "comment": "Under the question Make private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only you, whoever scanned the letter, the people it is addressed to and the people it is shared with can read it then."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen jij, wie de brief scande, de mensen op wier naam hij staat en met wie hij gedeeld is, kunnen hem dan lezen."
+          }
+        }
+      }
+    },
+    "privacy.makePublic": {
+      "comment": "Button on a private letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No longer private"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet meer privé"
+          }
+        }
+      }
+    },
+    "privacy.makePublic.message": {
+      "comment": "Under the question No longer private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who may see this letter then follows the Who sees what settings again. The people you shared it with keep it."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie deze brief mag zien, volgt daarna weer de instellingen van Wie ziet wat. Met wie je hem deelde, houdt hem."
+          }
+        }
+      }
+    },
+    "privacy.makePublic.title": {
+      "comment": "Question before a private letter becomes visible again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make it no longer private?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet meer privé maken?"
+          }
+        }
+      }
+    },
+    "privacy.names.and": {
+      "comment": "Joins the last name to the others: 'Anne, Bob en Carla'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ en %2$@"
+          }
+        }
+      }
+    },
+    "privacy.private": {
+      "comment": "Badge of a private letter in a list, and the title of its section.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé"
+          }
+        }
+      }
+    },
+    "privacy.privateFor": {
+      "comment": "Who may read a private letter. %@ is a list of names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private for %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé voor %@"
+          }
+        }
+      }
+    },
     "reader.mode": {
       "comment": "Label of the switch between the page image and the recognised text in the reader.",
       "extractionState": "manual",

@@ -29,8 +29,11 @@ struct DocumentRowView: View {
                 Text(addresseeLine)
                     .font(.subheadline)
             }
-            if !row.labels.isEmpty || row.isPossibleDuplicate {
+            if !row.labels.isEmpty || row.isPossibleDuplicate || row.privacy != nil {
                 ChipFlow {
+                    if row.privacy != nil {
+                        PrivateChip()
+                    }
                     // As in the web: "Dubbel?" as a chip of its own colour, before the labels.
                     if row.isPossibleDuplicate {
                         LabelChip(name: DocumentStrings.duplicateChip, colorKey: LabelColor.orange.rawValue)
@@ -130,6 +133,16 @@ struct DocumentRowView: View {
                 .foregroundStyle(color)
         }
         .font(.subheadline)
+    }
+}
+/// "Privé" with a lock, as the web's badge; the readers are in the row's VoiceOver text.
+struct PrivateChip: View {
+    var body: some View {
+        AdaptiveLabel(DocumentStrings.privacyPrivate, systemImage: "lock.fill")
+            .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(.secondary.opacity(0.15), in: Capsule())
     }
 }
 #endif

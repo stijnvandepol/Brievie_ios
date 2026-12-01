@@ -26,6 +26,8 @@ extension DocumentsModel {
         public let isUnread: Bool
         /// The letter's status and "Te laat" (host PR #50); `nil` from an older server and for scans.
         public let letterBadge: LetterBadge?
+        /// "Privé voor Anne en Bob" for a private letter (the badge "Privé" with this as its description).
+        public var privacy: String?
         /// When the scan was made (on the phone) or arrived (on the server): newest first within a part of a list.
         let date: Date
 
@@ -33,7 +35,7 @@ extension DocumentsModel {
             id: UUID, documentID: UUID?, title: String, subtitle: String, status: RowStatus,
             addressees: [String] = [], labels: [DocumentLabel] = [], hasSuggestions: Bool = false,
             isAutomatic: Bool = false, titleIsProposal: Bool = false, isPossibleDuplicate: Bool = false,
-            isUnread: Bool = false, letterBadge: LetterBadge? = nil, date: Date = .distantPast
+            isUnread: Bool = false, letterBadge: LetterBadge? = nil, date: Date = .distantPast, privacy: String? = nil
         ) {
             self.id = id
             self.documentID = documentID
@@ -49,6 +51,7 @@ extension DocumentsModel {
             self.isUnread = isUnread
             self.letterBadge = letterBadge
             self.date = date
+            self.privacy = privacy
         }
     }
 
@@ -244,6 +247,7 @@ extension DocumentsModel.Row {
         if hasSuggestions { parts.append(DocumentStrings.suggestion) }
         if isAutomatic { parts.append(DocumentStrings.automaticByAI) }
         if isPossibleDuplicate { parts.append(DocumentStrings.duplicateChip) }
+        if let privacy { parts.append(privacy) }
         return parts.joined(separator: ", ")
     }
 }
@@ -268,7 +272,9 @@ extension DocumentsModel {
             hasSuggestions: document.openSuggestionCount > 0,
             isAutomatic: document.isAutomatic, titleIsProposal: isProposal,
             isPossibleDuplicate: document.isPossibleDuplicate, isUnread: showsUnread && document.isUnread,
-            letterBadge: LetterStatusWords.badge(for: document), date: document.createdAt
+            letterBadge: LetterStatusWords.badge(for: document), date: document.createdAt,
+            privacy: document.archive.isPrivate
+                ? ConfirmedDocumentModel.privateSentence(document.archive.readerNames) : nil
         )
     }
 
@@ -309,6 +315,8 @@ extension DocumentsModel {
     /// The row's title and whether it is a proposal: the confirmed sender; for a letter to check without one the
     /// sender the AI proposed (when the server lists it), else the time it came in.
     static func title(of document: DocumentSummary, status: RowStatus) -> (String, isProposal: Bool) {
+        // An own document is named by its title ("Paspoort"), a letter by its sender.
+        if document.isOwnDocument, !document.archive.title.isEmpty { return (document.archive.title, false) }
         if !document.sender.isEmpty { return (document.sender, false) }
         let proposed = document.proposedSender.trimmingCharacters(in: .whitespacesAndNewlines)
         if !proposed.isEmpty, status == .needsReview || status == .failed { return (proposed, true) }
