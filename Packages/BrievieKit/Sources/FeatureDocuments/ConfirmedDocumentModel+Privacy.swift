@@ -18,7 +18,10 @@ extension ConfirmedDocumentModel {
         isPrivate ? Self.privateSentence(detail.summary.archive.readerNames) : nil
     }
 
-    public var canMakePrivate: Bool { canEdit && !isPrivate }
+    /// The server says who may see the letter (one before "Wie ziet wat" does not: the section stays away).
+    public var showsPrivacy: Bool { detail.summary.archive.knowsVisibility }
+
+    public var canMakePrivate: Bool { canEdit && showsPrivacy && !isPrivate }
 
     public var canMakePublic: Bool { canEdit && isPrivate && detail.canMakePublic }
 

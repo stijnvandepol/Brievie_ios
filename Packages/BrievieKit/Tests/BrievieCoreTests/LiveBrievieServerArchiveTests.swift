@@ -43,7 +43,7 @@ import Testing
         let list = try await server.documents(in: scope(url), filter: .all)
 
         let archive = try #require(list.first).archive
-        #expect(archive == DocumentArchiveFields())
+        #expect(archive == DocumentArchiveFields(knowsVisibility: false))
         #expect(archive.kind == .letter)
         #expect(!archive.isPrivate)
         #expect(archive.remindDays == 30)

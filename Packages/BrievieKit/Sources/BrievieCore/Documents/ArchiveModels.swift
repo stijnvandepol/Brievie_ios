@@ -29,10 +29,13 @@ public struct DocumentArchiveFields: Equatable, Sendable {
     public var isPrivate: Bool
     /// Who may read a private letter, as the server names them (empty when it is not private).
     public var readerNames: [String]
+    /// The server said whether the letter is private (one before "Wie ziet wat" does not: nothing to show or change).
+    public var knowsVisibility: Bool
 
     public init(
         kind: DocumentKind = .letter, title: String = "", expiresOn: CalendarDate? = nil, remindDays: Int = 30,
-        retainUntil: CalendarDate? = nil, isPrivate: Bool = false, readerNames: [String] = []
+        retainUntil: CalendarDate? = nil, isPrivate: Bool = false, readerNames: [String] = [],
+        knowsVisibility: Bool = true
     ) {
         self.kind = kind
         self.title = title
@@ -41,6 +44,7 @@ public struct DocumentArchiveFields: Equatable, Sendable {
         self.retainUntil = retainUntil
         self.isPrivate = isPrivate
         self.readerNames = readerNames
+        self.knowsVisibility = knowsVisibility
     }
 
     /// "Verlopen": the end date has passed on `today`.

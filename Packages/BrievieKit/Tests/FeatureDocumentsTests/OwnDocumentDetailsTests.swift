@@ -69,6 +69,29 @@ import Testing
         #expect(model.detailsDraft == nil)
     }
 
+    @Test func aDocumentWithoutADateGetsNoneUnlessItIsChanged() async throws {
+        let base = Self.detail()
+        var summary = DocumentSummary(
+            id: base.summary.id, clientID: base.summary.clientID, status: .done, pageCount: 1, createdAt: Date(),
+            sender: "", documentType: "identity", letterDate: nil
+        )
+        summary.archive = base.summary.archive
+        let model = try model(DocumentDetail(
+            summary: summary, failureCode: "", summaryText: "", summaryByAI: false, pageTexts: [], proposals: [],
+            tasks: []
+        ))
+        model.startEditingDetails(today: Self.today)
+        model.detailsDraft?.title = "Paspoort oud"
+
+        await model.saveDetails()
+
+        let sent = server.calls.compactMap { call -> DocumentDetailsChange? in
+            if case let .updateDetails(_, _, change) = call { return change }
+            return nil
+        }
+        #expect(sent == [DocumentDetailsChange(title: "Paspoort oud")])
+    }
+
     @Test func nothingChangedSendsNothing() async throws {
         let model = try model(Self.detail())
         model.startEditingDetails(today: Self.today)

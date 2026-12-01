@@ -40,6 +40,20 @@ import Testing
         #expect(try model(Self.detail(isPrivate: true, readers: ["Jij"])).privacyLine == "Privé voor Jij")
     }
 
+    @Test func anOlderServerShowsNoPrivacy() throws {
+        var detail = Self.detail(isPrivate: false)
+        var summary = detail.summary
+        summary.archive = DocumentArchiveFields(knowsVisibility: false)
+        detail = DocumentDetail(
+            summary: summary, failureCode: "", summaryText: "", summaryByAI: false, pageTexts: [], proposals: [],
+            tasks: []
+        )
+        let model = try model(detail)
+
+        #expect(!model.showsPrivacy)
+        #expect(!model.canMakePrivate)
+    }
+
     @Test func whoMayChangeIt() throws {
         let open = try model(Self.detail(isPrivate: false))
         #expect(open.canMakePrivate)

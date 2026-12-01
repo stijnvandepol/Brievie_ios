@@ -109,6 +109,24 @@
         }
       }
     },
+    "archive.count.one": {
+      "comment": "Under the archive title, for one document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 document"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 document"
+          }
+        }
+      }
+    },
     "archive.empty": {
       "comment": "Empty archive.",
       "extractionState": "manual",
@@ -6405,6 +6423,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opzeggen"
+          }
+        }
+      }
+    },
+    "task.expiry": {
+      "comment": "Task type: the reminder that an own document's end date comes near.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expires"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verloopt"
           }
         }
       }

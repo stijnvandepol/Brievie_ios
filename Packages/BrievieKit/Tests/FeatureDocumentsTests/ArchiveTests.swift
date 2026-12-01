@@ -52,6 +52,7 @@ import Testing
         #expect(!model.items[2].isOwnDocument)
         #expect(model.items[0].accessibilityLabel.hasPrefix(DocumentStrings.archiveKindDocument))
         #expect(model.countLine == "3 documenten")
+        #expect(DocumentTypes.taskTypeLabel("expiry") == "Verloopt")
     }
 
     @Test func filtersGoToTheServerAndTheEmptyTextFollowsThem() async throws {

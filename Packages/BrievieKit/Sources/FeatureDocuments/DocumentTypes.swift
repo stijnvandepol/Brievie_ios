@@ -61,7 +61,9 @@ enum DocumentTypes {
     }
 
     static func taskTypeLabel(_ code: String) -> String {
-        taskTypes.first { $0.code == code }?.label ?? DocumentStrings.taskTypeOther
+        // "expiry" is the reminder of an own document's end date: the server makes it, a review never picks it.
+        if code == "expiry" { return DocumentStrings.taskTypeExpiry }
+        return taskTypes.first { $0.code == code }?.label ?? DocumentStrings.taskTypeOther
     }
 }
 

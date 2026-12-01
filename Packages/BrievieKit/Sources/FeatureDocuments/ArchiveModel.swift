@@ -59,7 +59,9 @@ public final class ArchiveModel {
     }
 
     /// "12 documenten".
-    public var countLine: String { String(format: DocumentStrings.archiveCount, items.count) }
+    public var countLine: String {
+        items.count == 1 ? DocumentStrings.archiveCountOne : String(format: DocumentStrings.archiveCount, items.count)
+    }
 
     public var emptyText: String {
         filter.isEmpty ? DocumentStrings.archiveEmpty : DocumentStrings.archiveEmptyFiltered

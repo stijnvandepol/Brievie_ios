@@ -13,6 +13,8 @@ extension ConfirmedDocumentModel {
         public var remindDays: Int
         public var hasRetention: Bool
         public var retainUntil: CalendarDate
+        /// The date the draft started with: a document without a date gets one only when it is changed.
+        private let startDate: CalendarDate
 
         init(_ summary: DocumentSummary, today: CalendarDate) {
             title = summary.archive.title
@@ -23,6 +25,7 @@ extension ConfirmedDocumentModel {
             remindDays = summary.archive.remindDays
             hasRetention = summary.archive.retainUntil != nil
             retainUntil = summary.archive.retainUntil ?? today
+            startDate = documentDate
         }
 
         public var canSave: Bool { !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
@@ -34,7 +37,7 @@ extension ConfirmedDocumentModel {
             var change = DocumentDetailsChange()
             if trimmed != archive.title { change.title = trimmed }
             if documentType != summary.documentType { change.documentType = documentType }
-            if documentDate != summary.letterDate { change.documentDate = documentDate }
+            if documentDate != startDate { change.documentDate = documentDate }
             if hasExpiry, expiresOn != archive.expiresOn { change.expiresOn = expiresOn }
             if !hasExpiry, archive.expiresOn != nil { change.clearExpiresOn = true }
             if hasExpiry, remindDays != archive.remindDays { change.remindDays = remindDays }

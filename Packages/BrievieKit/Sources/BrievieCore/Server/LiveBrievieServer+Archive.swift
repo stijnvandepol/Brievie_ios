@@ -224,7 +224,7 @@ struct ArchiveAPIFields {
         return DocumentArchiveFields(
             kind: DocumentKind(api: kind), title: title ?? "", expiresOn: expiresOn.flatMap(CalendarDate.init(iso:)),
             remindDays: remindDays ?? 30, retainUntil: retainUntil.flatMap(CalendarDate.init(iso:)),
-            isPrivate: isPrivate, readerNames: isPrivate ? readerNames ?? [] : []
+            isPrivate: isPrivate, readerNames: isPrivate ? readerNames ?? [] : [], knowsVisibility: visibility != nil
         )
     }
 }

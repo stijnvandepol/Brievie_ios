@@ -13,6 +13,8 @@ extension DocumentStrings {
         defaultValue: "%lld documenten",
         bundle: .module
     )
+    static let archiveCountOne = String(localized: "archive.count.one", defaultValue: "1 document", bundle: .module)
+    static let taskTypeExpiry = String(localized: "task.expiry", defaultValue: "Verloopt", bundle: .module)
     /// Empty archive.
     static let archiveEmpty = String(
         localized: "archive.empty",
@@ -291,6 +293,8 @@ extension DocumentStrings {
     static let archiveStrings: [String: String] = [
         "archive.title": archiveTitle,
         "archive.count": archiveCount,
+        "archive.count.one": archiveCountOne,
+        "task.expiry": taskTypeExpiry,
         "archive.empty": archiveEmpty,
         "archive.empty.filtered": archiveEmptyFiltered,
         "archive.add": archiveAdd,
