@@ -36,7 +36,7 @@ import Testing
 
         await tabs.refreshCounts()
 
-        #expect(tabs.sidebarItems == [.inbox, .myPost, .tasks, .allPost, .labels, .trash])
+        #expect(tabs.sidebarItems == [.inbox, .myPost, .tasks, .archive, .allPost, .labels, .trash])
         #expect(tabs.sidebarSelection == .myPost)
     }
 
@@ -76,7 +76,7 @@ import Testing
         await tabs.refreshCounts()
 
         #expect(tabs.tabs == [.inbox, .more])
-        #expect(tabs.sidebarItems == [.inbox, .allPost, .labels])
+        #expect(tabs.sidebarItems == [.inbox, .archive, .allPost, .labels])
     }
 
     @Test func anUnreachableServerKeepsMyPostWaitingWithAReason() async throws {

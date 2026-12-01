@@ -46,6 +46,8 @@ public enum DocumentsError: Error, Equatable, Sendable {
     case taskDone
     /// "Uitstellen" cannot go past the task's date.
     case snoozeAfterDeadline
+    /// "Niet meer privé" is not for this member: someone it is addressed to reads it (403 `cannot_make_public`).
+    case cannotMakePublic
     /// The account must set up two-step verification on the web first; the pairing stays (no revocation).
     case secondFactorRequired
     case cancelled
@@ -58,7 +60,7 @@ public struct WorkspaceDocuments: Sendable {
     public let workspaceID: UUID
     private let connection: ServerConnection
     private let store: ConnectionStore
-    private let server: any DocumentServer
+    let server: any DocumentServer
     private let onRevoked: @Sendable (UUID) async -> Void
 
     /// - Parameter onRevoked: called with this pairing's device before a call throws `.revoked`, whatever the
@@ -284,7 +286,8 @@ public struct WorkspaceDocuments: Sendable {
         }
     }
 
-    private func perform<Result: Sendable>(
+    /// Internal for the extensions in other files (`WorkspaceDocuments+Archive.swift`).
+    func perform<Result: Sendable>(
         _ call: (DocumentScope) async throws -> Result
     ) async throws(DocumentsError) -> Result {
         let token = try storedToken()
@@ -357,6 +360,7 @@ public struct WorkspaceDocuments: Sendable {
         "second_factor_required": .secondFactorRequired,
         "tasks_changed": .tasksChanged, "payment_not_confirmed": .paymentNotConfirmed,
         "document_not_reviewed": .notReviewed, "task_done": .taskDone, "snooze_after_deadline": .snoozeAfterDeadline,
+        "cannot_make_public": .cannotMakePublic, "member_not_found": .notFound,
         "http_404": .notSupported
     ]
 

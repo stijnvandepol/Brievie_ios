@@ -288,3 +288,41 @@ import Testing
         #expect(model.undo == nil)
     }
 }
+
+/// The letter status (host PR #50) of each letter in a pair row, as in the post list.
+extension DocumentsDuplicatesTests {
+    @Test func pairRowsCarryEachLettersStatus() async throws {
+        let handled = DocumentSummary(
+            id: UUID(), clientID: UUID(), status: .done, pageCount: 1, createdAt: .distantPast, sender: "CAK",
+            documentType: "", letterDate: nil, letterStatus: .handled
+        )
+        let late = DocumentSummary(
+            id: UUID(), clientID: UUID(), status: .done, pageCount: 1, createdAt: .distantPast, sender: "CAK",
+            documentType: "", letterDate: nil, letterStatus: .open, isOverdue: true
+        )
+        server.onDuplicates { _ in [DocumentFixtures.pair(first: handled, second: late)] }
+        countPairs(1)
+        let model = try model()
+
+        await model.load()
+
+        let row = try #require(model.duplicates.first)
+        #expect(row.firstBadge?.text == DocumentStrings.letterStatusHandled)
+        #expect(row.secondBadge?.text == DocumentStrings.letterStatusOpen)
+        #expect(row.secondBadge?.isOverdue == true)
+        #expect(row.accessibilityLabel.contains(DocumentStrings.letterStatusHandled))
+        #expect(row.accessibilityLabel.contains(DocumentStrings.letterStatusOverdue))
+    }
+
+    @Test func pairRowsFromAServerWithoutLetterStatusHaveNoBadge() async throws {
+        server.onDuplicates { _ in [DocumentFixtures.pair(first: Self.letter("CAK"), second: Self.letter("CAK"))] }
+        countPairs(1)
+        let model = try model()
+
+        await model.load()
+
+        let row = try #require(model.duplicates.first)
+        #expect(row.firstBadge == nil)
+        #expect(row.secondBadge == nil)
+    }
+}

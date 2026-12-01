@@ -27,6 +27,14 @@ public final class ConfirmedDocumentModel {
     public var handleSheet: HandleSheet?
     /// Why handling did not work, shown in the sheet.
     public internal(set) var handleError: String?
+    /// "Privé maken?" or "Niet meer privé maken?" while it is asked; `nil` otherwise.
+    public var privacyQuestion: PrivacyQuestion?
+    /// Why the privacy change did not work.
+    public internal(set) var privacyError: String?
+    /// An own document's details being edited; `nil` while the sheet is closed.
+    public var detailsDraft: DetailsDraft?
+    /// Why saving the details did not work, shown in the sheet.
+    public internal(set) var detailsError: String?
 
     private enum Change {
         case addressees(Set<UUID>)

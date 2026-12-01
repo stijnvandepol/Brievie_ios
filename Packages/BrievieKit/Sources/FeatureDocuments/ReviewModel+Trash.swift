@@ -8,6 +8,16 @@ extension ReviewModel {
         canEdit && trashAvailable && (state == .review || state == .done) && !isSaving
     }
 
+    /// The question before "Naar de prullenbak", as the web asks it: a keep date first ("Bewaren tot 1 jan 2031.
+    /// Weet je het zeker?"), else "Document verwijderen?" or "Brief verwijderen?".
+    public var trashQuestion: String {
+        let summary = detail?.summary
+        if let keep = summary?.archive.retainUntil {
+            return String(format: DocumentStrings.trashRetainedFormat, keep.display)
+        }
+        return summary?.isOwnDocument == true ? DocumentStrings.trashDocumentQuestion : DocumentStrings.trashQuestion
+    }
+
     /// "Verwijderen" asks first; nothing is sent yet.
     public func askToTrash() {
         guard canTrash else { return }

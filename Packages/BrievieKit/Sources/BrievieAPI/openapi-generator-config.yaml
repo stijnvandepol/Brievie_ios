@@ -57,6 +57,11 @@ filter:
     - snoozeTask
     # External access (host PR #53)
     - getServerAddresses
+    # Who sees what (host PR #40) and the archive (host plan 2026-11-24)
+    - setDocumentVisibility
+    - listArchive
+    - getArchiveFacets
+    - updateDocumentDetails
   # The JSON inside the `metadata` field of the multipart upload (createDocument), which the
   # app sends through a background URLSession, not through the generated client.
   schemas:

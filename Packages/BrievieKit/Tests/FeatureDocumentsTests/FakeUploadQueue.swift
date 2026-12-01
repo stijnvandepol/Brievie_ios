@@ -8,6 +8,7 @@ final class FakeUploadQueue: UploadQueue {
     private struct State {
         var items: [UploadItem] = []
         var enqueued: [[ScannedPage]] = []
+        var documents: [OwnDocumentUpload?] = []
         var retried: [UUID] = []
         var deleted: [UUID] = []
         var enqueueError: UploadQueueError?
@@ -18,6 +19,8 @@ final class FakeUploadQueue: UploadQueue {
     private let state = Mutex(State())
 
     var enqueued: [[ScannedPage]] { state.withLock { $0.enqueued } }
+    /// What each enqueue sent: `nil` for a letter.
+    var documents: [OwnDocumentUpload?] { state.withLock { $0.documents } }
     var retried: [UUID] { state.withLock { $0.retried } }
     var deleted: [UUID] { state.withLock { $0.deleted } }
 
@@ -68,8 +71,15 @@ final class FakeUploadQueue: UploadQueue {
     }
 
     func enqueue(pages: [ScannedPage], workspaceID: UUID) async throws(UploadQueueError) -> UploadItem {
+        try await enqueue(pages: pages, workspaceID: workspaceID, document: nil)
+    }
+
+    func enqueue(
+        pages: [ScannedPage], workspaceID: UUID, document: OwnDocumentUpload?
+    ) async throws(UploadQueueError) -> UploadItem {
         let error = state.withLock { state -> UploadQueueError? in
             state.enqueued.append(pages)
+            state.documents.append(document)
             return state.enqueueError
         }
         if let error { throw error }

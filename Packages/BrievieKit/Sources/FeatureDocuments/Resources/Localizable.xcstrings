@@ -73,6 +73,438 @@
         }
       }
     },
+    "archive.add": {
+      "comment": "The + on the archive.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a document"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document toevoegen"
+          }
+        }
+      }
+    },
+    "archive.count": {
+      "comment": "Under the archive title. %lld is the number shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld documents"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld documenten"
+          }
+        }
+      }
+    },
+    "archive.count.one": {
+      "comment": "Under the archive title, for one document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 document"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 document"
+          }
+        }
+      }
+    },
+    "archive.empty": {
+      "comment": "Empty archive.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing in your archive yet. Letters come here once you have checked them. Add a document with 'Add a document'."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niets in je archief. Brieven komen hier zodra je ze hebt gecontroleerd. Voeg een document toe met 'Document toevoegen'."
+          }
+        }
+      }
+    },
+    "archive.empty.filtered": {
+      "comment": "Empty archive with filters on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No documents with these filters."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen documenten met deze filters."
+          }
+        }
+      }
+    },
+    "archive.expired": {
+      "comment": "Badge when the end date has passed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlopen"
+          }
+        }
+      }
+    },
+    "archive.facetCount": {
+      "comment": "A filter value with its count.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$lld)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$lld)"
+          }
+        }
+      }
+    },
+    "archive.filter.any": {
+      "comment": "No filter for this field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles"
+          }
+        }
+      }
+    },
+    "archive.filter.expiring": {
+      "comment": "Filter: documents whose end date is near or past.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiring"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loopt af"
+          }
+        }
+      }
+    },
+    "archive.filter.kind": {
+      "comment": "Filter: letter or own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soort"
+          }
+        }
+      }
+    },
+    "archive.filter.label": {
+      "comment": "Filter: one label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label"
+          }
+        }
+      }
+    },
+    "archive.filter.person": {
+      "comment": "Filter: the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belongs to"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Van wie"
+          }
+        }
+      }
+    },
+    "archive.filter.sender": {
+      "comment": "Filter: the sender.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sender"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afzender"
+          }
+        }
+      }
+    },
+    "archive.filter.type": {
+      "comment": "Filter: the document type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
+    "archive.filter.year": {
+      "comment": "Filter: the year of the date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaar"
+          }
+        }
+      }
+    },
+    "archive.filters": {
+      "comment": "Button and title of the archive's filter sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filters"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filters"
+          }
+        }
+      }
+    },
+    "archive.filters.clear": {
+      "comment": "Removes every archive filter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear filters"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wis filters"
+          }
+        }
+      }
+    },
+    "archive.filters.done": {
+      "comment": "Closes the filter sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar"
+          }
+        }
+      }
+    },
+    "archive.keepUntil": {
+      "comment": "Keep date. %@ is a date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep until %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaren tot %@"
+          }
+        }
+      }
+    },
+    "archive.kind.document": {
+      "comment": "Kind own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Own document"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigen document"
+          }
+        }
+      }
+    },
+    "archive.kind.letter": {
+      "comment": "Kind letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brief"
+          }
+        }
+      }
+    },
+    "archive.notSupported": {
+      "comment": "Older server without listArchive.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your server does not know the archive yet. Update Brievie on your server."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je server kent het archief nog niet. Werk Brievie op je server bij."
+          }
+        }
+      }
+    },
+    "archive.title": {
+      "comment": "Menu entry and title of the archive: every checked letter and every own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archief"
+          }
+        }
+      }
+    },
+    "archive.validUntil": {
+      "comment": "Badge with the end date. %@ is a date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valid until %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldig tot %@"
+          }
+        }
+      }
+    },
     "cards.lingering": {
       "comment": "Caption under the number of letters lying too long (organisations).",
       "extractionState": "manual",
@@ -213,6 +645,60 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mijn post: %lld ongelezen"
+          }
+        }
+      }
+    },
+    "detail.edit": {
+      "comment": "Opens the edit form of an own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigen"
+          }
+        }
+      }
+    },
+    "detail.saveFailed": {
+      "comment": "updateDocumentDetails failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving did not work. Try again."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opslaan lukte niet. Probeer het opnieuw."
+          }
+        }
+      }
+    },
+    "detail.title": {
+      "comment": "Own document detail: the title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
           }
         }
       }
@@ -2545,6 +3031,294 @@
         }
       }
     },
+    "keep.cancel": {
+      "comment": "Closes the form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleren"
+          }
+        }
+      }
+    },
+    "keep.defaultTitle": {
+      "comment": "Default title of a new own document. %@ is today's date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan %@"
+          }
+        }
+      }
+    },
+    "keep.field.date": {
+      "comment": "The own document's date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
+          }
+        }
+      }
+    },
+    "keep.field.expires": {
+      "comment": "Toggle and date: the end date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valid until"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldig tot"
+          }
+        }
+      }
+    },
+    "keep.field.labels": {
+      "comment": "Section with the labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "keep.field.persons": {
+      "comment": "Section with the persons.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belongs to"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Van wie"
+          }
+        }
+      }
+    },
+    "keep.field.private": {
+      "comment": "Switch: the document is private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only for this person"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen voor deze persoon"
+          }
+        }
+      }
+    },
+    "keep.field.remind": {
+      "comment": "Picker: days before the end date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herinner me"
+          }
+        }
+      }
+    },
+    "keep.field.retain": {
+      "comment": "Toggle and date: deleting for good is refused before it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep until"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaren tot"
+          }
+        }
+      }
+    },
+    "keep.field.title": {
+      "comment": "The own document's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        }
+      }
+    },
+    "keep.field.type": {
+      "comment": "The own document's type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind of document"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soort document"
+          }
+        }
+      }
+    },
+    "keep.private.note": {
+      "comment": "Under the private switch when it is on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the people under Belongs to, whoever manages for them, and you can see this."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen de mensen bij Van wie, wie voor hen beheert en jij kunnen dit zien."
+          }
+        }
+      }
+    },
+    "keep.remindDays": {
+      "comment": "A reminder lead time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days ahead"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dagen vooraf"
+          }
+        }
+      }
+    },
+    "keep.save": {
+      "comment": "Saves the own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaren"
+          }
+        }
+      }
+    },
+    "keep.title": {
+      "comment": "Title of the form after scanning an own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep this document"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit document bewaren"
+          }
+        }
+      }
+    },
+    "keep.titleMissing": {
+      "comment": "The title is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give the document a title."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geef het document een titel."
+          }
+        }
+      }
+    },
     "labels.empty": {
       "comment": "Labels screen without labels.",
       "extractionState": "manual",
@@ -2751,6 +3525,240 @@
           "stringUnit": {
             "state": "translated",
             "value": "In de Inbox te lang"
+          }
+        }
+      }
+    },
+    "privacy.cancel": {
+      "comment": "Closes the privacy question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleren"
+          }
+        }
+      }
+    },
+    "privacy.error.cannotMakePublic": {
+      "comment": "403 cannot_make_public.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only someone the letter is addressed to can do that."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat kan alleen iemand op wier naam de brief staat."
+          }
+        }
+      }
+    },
+    "privacy.everyone": {
+      "comment": "A letter that is not private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who may see this letter follows the Who sees what settings."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie deze brief mag zien, volgt de instellingen van Wie ziet wat."
+          }
+        }
+      }
+    },
+    "privacy.gone": {
+      "comment": "The member no longer reads the letter after the change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can no longer open this letter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt deze brief nu niet meer openen."
+          }
+        }
+      }
+    },
+    "privacy.header": {
+      "comment": "Header of the section about who may read the letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who can see this?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie kan dit zien?"
+          }
+        }
+      }
+    },
+    "privacy.makePrivate": {
+      "comment": "Button and question on a letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make private"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé maken"
+          }
+        }
+      }
+    },
+    "privacy.makePrivate.message": {
+      "comment": "Under the question Make private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only you, whoever scanned the letter, the people it is addressed to and the people it is shared with can read it then."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen jij, wie de brief scande, de mensen op wier naam hij staat en met wie hij gedeeld is, kunnen hem dan lezen."
+          }
+        }
+      }
+    },
+    "privacy.makePublic": {
+      "comment": "Button on a private letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No longer private"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet meer privé"
+          }
+        }
+      }
+    },
+    "privacy.makePublic.message": {
+      "comment": "Under the question No longer private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who may see this letter then follows the Who sees what settings again. The people you shared it with keep it."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie deze brief mag zien, volgt daarna weer de instellingen van Wie ziet wat. Met wie je hem deelde, houdt hem."
+          }
+        }
+      }
+    },
+    "privacy.makePublic.title": {
+      "comment": "Question before a private letter becomes visible again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make it no longer private?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet meer privé maken?"
+          }
+        }
+      }
+    },
+    "privacy.names.and": {
+      "comment": "Joins the last name to the others: 'Anne, Bob en Carla'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ en %2$@"
+          }
+        }
+      }
+    },
+    "privacy.private": {
+      "comment": "Badge of a private letter in a list, and the title of its section.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé"
+          }
+        }
+      }
+    },
+    "privacy.privateFor": {
+      "comment": "Who may read a private letter. %@ is a list of names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private for %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé voor %@"
           }
         }
       }
@@ -4339,6 +5347,24 @@
         }
       }
     },
+    "review.trash.document": {
+      "comment": "Trash question for an own document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the document?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document verwijderen?"
+          }
+        }
+      }
+    },
     "review.trash.message": {
       "comment": "Text of the question before a letter goes to the trash.",
       "extractionState": "manual",
@@ -4353,6 +5379,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "De brief gaat naar de prullenbak. Daar blijft hij 30 dagen. Zo lang kun je hem terugzetten. Daarna wordt hij voorgoed gewist."
+          }
+        }
+      }
+    },
+    "review.trash.retained": {
+      "comment": "Trash question for a document with a keep date. %@ is the date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep until %@. Are you sure?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaren tot %@. Weet je het zeker?"
           }
         }
       }
@@ -5379,6 +6423,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opzeggen"
+          }
+        }
+      }
+    },
+    "task.expiry": {
+      "comment": "Task type: the reminder that an own document's end date comes near.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expires"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verloopt"
           }
         }
       }
@@ -7225,6 +8287,42 @@
         }
       }
     },
+    "type.diploma": {
+      "comment": "Own document type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diploma"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diploma"
+          }
+        }
+      }
+    },
+    "type.identity": {
+      "comment": "Own document type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID document"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identiteitsbewijs"
+          }
+        }
+      }
+    },
     "type.information": {
       "comment": "Document type information.",
       "extractionState": "manual",
@@ -7275,6 +8373,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Factuur"
+          }
+        }
+      }
+    },
+    "type.medical": {
+      "comment": "Own document type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medical"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medisch"
           }
         }
       }
@@ -7365,6 +8481,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Herinnering"
+          }
+        }
+      }
+    },
+    "type.taxReturn": {
+      "comment": "Own document type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tax return"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belastingaangifte"
+          }
+        }
+      }
+    },
+    "type.warranty": {
+      "comment": "Own document type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warranty"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantiebewijs"
           }
         }
       }

@@ -93,6 +93,9 @@ private struct TrashRowView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(row.title)
                     .font(.headline)
+                if let badge = row.letterBadge {
+                    LetterStatusBadge(badge: badge)
+                }
                 if let detail = row.detail {
                     Text(detail)
                         .font(.subheadline)

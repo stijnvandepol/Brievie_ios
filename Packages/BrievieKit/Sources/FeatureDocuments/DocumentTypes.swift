@@ -19,6 +19,22 @@ enum DocumentTypes {
         ("other", DocumentStrings.docTypeOther)
     ]
 
+    /// The types of an own document (`OwnDocumentType.all`), in the web's order.
+    static let ownDocumentTypes: [(code: String, label: String)] = [
+        ("identity", DocumentStrings.typeIdentity),
+        ("diploma", DocumentStrings.typeDiploma),
+        ("warranty", DocumentStrings.typeWarranty),
+        ("tax_return", DocumentStrings.typeTaxReturn),
+        ("medical", DocumentStrings.typeMedical),
+        ("contract", DocumentStrings.docTypeContract),
+        ("policy", DocumentStrings.docTypePolicy),
+        ("payslip", DocumentStrings.docTypePayslip),
+        ("annual_statement", DocumentStrings.docTypeAnnualStatement),
+        ("receipt", DocumentStrings.docTypeReceipt),
+        ("information", DocumentStrings.docTypeInformation),
+        ("other", DocumentStrings.docTypeOther)
+    ]
+
     static let taskTypes: [(code: String, label: String)] = [
         ("pay", DocumentStrings.taskTypePay),
         ("respond", DocumentStrings.taskTypeRespond),
@@ -41,11 +57,13 @@ enum DocumentTypes {
     }
 
     static func documentTypeLabel(_ code: String) -> String {
-        documentTypes.first { $0.code == code }?.label ?? DocumentStrings.docTypeOther
+        (documentTypes + ownDocumentTypes).first { $0.code == code }?.label ?? DocumentStrings.docTypeOther
     }
 
     static func taskTypeLabel(_ code: String) -> String {
-        taskTypes.first { $0.code == code }?.label ?? DocumentStrings.taskTypeOther
+        // "expiry" is the reminder of an own document's end date: the server makes it, a review never picks it.
+        if code == "expiry" { return DocumentStrings.taskTypeExpiry }
+        return taskTypes.first { $0.code == code }?.label ?? DocumentStrings.taskTypeOther
     }
 }
 

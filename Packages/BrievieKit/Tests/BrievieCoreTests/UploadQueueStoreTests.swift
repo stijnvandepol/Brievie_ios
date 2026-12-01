@@ -107,7 +107,7 @@ import Testing
     }
 
     @Test func fullDiskLeavesNothingBehind() async throws {
-        let store = UploadQueueStore(directory: directory) { _, _, _, _, file in
+        let store = UploadQueueStore(directory: directory) { _, _, _, _, _, file in
             try Data("half".utf8).write(to: file)
             throw CocoaError(.fileWriteOutOfSpace)
         }
@@ -120,7 +120,7 @@ import Testing
     }
 
     @Test func otherWriteFailureIsReported() async throws {
-        let store = UploadQueueStore(directory: directory) { _, _, _, _, _ in
+        let store = UploadQueueStore(directory: directory) { _, _, _, _, _, _ in
             throw CocoaError(.fileWriteNoPermission)
         }
 

@@ -43,6 +43,10 @@ public final class FakeDocumentServer: DocumentServer {
         case handleDocument(URL, UUID, [UUID], paymentsConfirmed: Bool)
         case setTaskWaiting(URL, UUID, CalendarDate?)
         case snoozeTask(URL, UUID, CalendarDate?)
+        case archive(URL, ArchiveFilter)
+        case archiveFacets(URL)
+        case updateDetails(URL, UUID, DocumentDetailsChange)
+        case setVisibility(URL, UUID, isPrivate: Bool, [UUID])
     }
 
     /// The user `currentUserID` answers with unless a test sets another.
@@ -358,5 +362,13 @@ struct FakeServerState {
     }
     var taskChange: @Sendable (URL, UUID, CalendarDate?) throws -> WorkspaceTask = { _, id, _ in
         WorkspaceTask(id: id, type: "", description: "", deadline: nil, isDone: false, documentID: nil, sender: "")
+    }
+    var archive: @Sendable (URL, ArchiveFilter) throws -> [DocumentSummary] = { _, _ in [] }
+    var archiveFacets: @Sendable (URL) throws -> ArchiveFacets = { _ in ArchiveFacets() }
+    var updateDetails: @Sendable (URL, UUID, DocumentDetailsChange) throws -> DocumentDetail = { _, id, _ in
+        DocumentFixtures.detail(id: id)
+    }
+    var setVisibility: @Sendable (URL, UUID, Bool, [UUID]) throws -> DocumentVisibility = { _, _, isPrivate, ids in
+        DocumentVisibility(isPrivate: isPrivate, readerNames: [], sharedUserIDs: ids, canRead: true)
     }
 }

@@ -325,3 +325,19 @@ import Testing
         Kies 'Het zijn twee brieven', of laat ze eerst voor dezelfde mensen zichtbaar zijn.
         """
 }
+
+/// The letter status (host PR #50) in each column, as in the post list.
+extension DuplicateModelTests {
+    @Test func eachColumnCarriesItsLettersStatus() async throws {
+        let waiting = DocumentSummary(
+            id: UUID(), clientID: UUID(), status: .done, pageCount: 1, createdAt: .distantPast, sender: "CAK",
+            documentType: "", letterDate: nil, letterStatus: .new
+        )
+        let model = try model(DocumentFixtures.pair(first: waiting, second: second, suggestedKeep: second.id))
+
+        await model.load()
+
+        #expect(model.letters.first?.letterBadge?.text == DocumentStrings.letterStatusNew)
+        #expect(model.letters.last?.letterBadge == nil)
+    }
+}

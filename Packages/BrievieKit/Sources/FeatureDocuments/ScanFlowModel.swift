@@ -54,6 +54,15 @@ public final class ScanFlowModel {
     /// Saving waits until no page is being turned.
     public var canSave: Bool { phase == .reviewing && turning == nil }
 
+    /// "Document toevoegen" on Archief: saving opens "Dit document bewaren" and sends an own document.
+    public let isOwnDocument: Bool
+    /// The form of an own document; unused for a letter.
+    public var form: OwnDocumentForm
+    /// "Dit document bewaren" is open.
+    public var showsForm = false
+    /// The member's own person, preselected under "Van wie".
+    public var ownPersonID: UUID?
+
     private let workspaceID: UUID
     private let uploads: any UploadQueue
     private let processor: PageProcessor
@@ -71,8 +80,11 @@ public final class ScanFlowModel {
         workspaceID: UUID,
         uploads: any UploadQueue,
         recognizer: any PageTextRecognizer = VisionTextRecognizer(),
-        maxPages: Int = UploadLimits.server.maxPages
+        maxPages: Int = UploadLimits.server.maxPages,
+        isOwnDocument: Bool = false
     ) {
+        self.isOwnDocument = isOwnDocument
+        form = OwnDocumentForm(today: CalendarDate(Date(), in: .current))
         self.workspaceID = workspaceID
         self.uploads = uploads
         self.processor = PageProcessor(recognizer: recognizer)
@@ -144,9 +156,29 @@ public final class ScanFlowModel {
     /// Writes the checked pages to the upload queue.
     public func save() async {
         guard canSave else { return }
+        if isOwnDocument {
+            showsForm = true
+            return
+        }
         phase = .saving
         do {
             _ = try await uploads.enqueue(pages: processed.map(\.page), workspaceID: workspaceID)
+            clearPages()
+            phase = .finished
+        } catch {
+            phase = .failed(message: Self.message(for: error))
+        }
+    }
+
+    /// "Bewaren" in "Dit document bewaren": writes the checked pages to the queue as an own document.
+    public func saveDocument() async {
+        guard isOwnDocument, canSave, form.canSave else { return }
+        showsForm = false
+        phase = .saving
+        do {
+            _ = try await uploads.enqueue(
+                pages: processed.map(\.page), workspaceID: workspaceID, document: form.upload
+            )
             clearPages()
             phase = .finished
         } catch {
@@ -161,6 +193,8 @@ public final class ScanFlowModel {
     }
 
     public func reset() {
+        showsForm = false
+        form = OwnDocumentForm(today: CalendarDate(Date(), in: .current), ownPersonID: ownPersonID)
         generation += 1
         work = nil
         clearPages()

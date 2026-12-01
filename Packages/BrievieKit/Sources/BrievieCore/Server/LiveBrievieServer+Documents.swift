@@ -241,7 +241,11 @@ private extension DocumentSearchHit {
                 automatic: AutomaticMarks(
                     confirmedByAI: hit.confirmedByAi, labelIDs: hit.autoLabelIds, addresseeIDs: hit.autoAddresseeIds
                 ),
-                proposedSender: hit.proposedSender, openDuplicateCount: hit.openDuplicateCount
+                proposedSender: hit.proposedSender, openDuplicateCount: hit.openDuplicateCount,
+                letter: LetterStatusFields(
+                    letterStatus: hit.letterStatus, overdue: hit.overdue, waitingUntil: hit.waitingUntil
+                ),
+                archive: ArchiveAPIFields(hit)
             ),
             snippet: (hit.snippet ?? []).map { SnippetPart(text: $0.text, isHit: $0.hit) }
         )
@@ -263,7 +267,8 @@ extension DocumentSummary {
             unread: summary.unread,
             letter: LetterStatusFields(
                 letterStatus: summary.letterStatus, overdue: summary.overdue, waitingUntil: summary.waitingUntil
-            )
+            ),
+            archive: ArchiveAPIFields(summary)
         )
     }
 
@@ -273,7 +278,8 @@ extension DocumentSummary {
         apiID: String, clientID: String, status: String, pageCount: Int, createdAt: Date, sender: String,
         documentType: String, letterDate: String?, inboxState: String?, addresseeIDs: [String]?,
         labelIDs: [String]?, openSuggestionCount: Int?, automatic: AutomaticMarks, proposedSender: String?,
-        openDuplicateCount: Int?, unread: Bool? = nil, letter: LetterStatusFields = LetterStatusFields()
+        openDuplicateCount: Int?, unread: Bool? = nil, letter: LetterStatusFields = LetterStatusFields(),
+        archive: ArchiveAPIFields = ArchiveAPIFields()
     ) throws(ServerError) {
         guard let id = UUID(uuidString: apiID), let clientID = UUID(uuidString: clientID) else {
             throw .incompatible
@@ -290,7 +296,8 @@ extension DocumentSummary {
             autoAddresseeIDs: try uuids(automatic.addresseeIDs ?? []),
             proposedSender: proposedSender ?? "", openDuplicateCount: openDuplicateCount ?? 0,
             isUnread: unread ?? false, letterStatus: LetterStatus(api: letter.letterStatus),
-            isOverdue: letter.overdue ?? false, waitingUntil: letter.waitingUntil.flatMap(CalendarDate.init(iso:))
+            isOverdue: letter.overdue ?? false, waitingUntil: letter.waitingUntil.flatMap(CalendarDate.init(iso:)),
+            archive: archive.fields
         )
     }
 }
@@ -338,7 +345,8 @@ extension DocumentDetail {
             unread: document.unread,
             letter: LetterStatusFields(
                 letterStatus: document.letterStatus, overdue: document.overdue, waitingUntil: document.waitingUntil
-            )
+            ),
+            archive: ArchiveAPIFields(document)
         )
         var tasks: [ConfirmedTask] = []
         for task in document.tasks {
@@ -358,7 +366,9 @@ extension DocumentDetail {
                 )
             },
             tasks: tasks,
-            suggestions: (document.suggestions ?? []).compactMap(Suggestion.init(suggestion:))
+            suggestions: (document.suggestions ?? []).compactMap(Suggestion.init(suggestion:)),
+            canMakePublic: document.canMakePublic ?? false,
+            sharedUserIDs: (document.sharedUserIds ?? []).compactMap(UUID.init(uuidString:))
         )
     }
 }

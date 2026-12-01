@@ -11,6 +11,11 @@ public struct WorkspaceScreens {
     public let tasks: MyTasksModel
     public let lingering: LingeringModel
     public let labels: LabelsModel
+    /// "Archief" and its "Document toevoegen" (an own document; never a letter).
+    public let archive: ArchiveModel
+    public let archiveScan: ScanFlowModel
+    /// A viewer adds nothing.
+    public let canAddDocuments: Bool
     /// One scan flow per list: each pushes its preview on its own navigation stack.
     public let inboxScan: ScanFlowModel
     public let myPostScan: ScanFlowModel
@@ -57,6 +62,9 @@ public struct WorkspaceScreens {
             labels: { [weak inbox] in inbox?.labels ?? [] }, onRevoked: onRevoked, onMissingPairing: onMissingPairing
         )
         labels = LabelsModel(documents: documents, onRevoked: onRevoked, onMissingPairing: onMissingPairing)
+        archive = ArchiveModel(documents: documents, onRevoked: onRevoked, onMissingPairing: onMissingPairing)
+        archiveScan = ScanFlowModel(workspaceID: documents.workspaceID, uploads: uploads, isOwnDocument: true)
+        canAddDocuments = canScan
         inboxScan = ScanFlowModel(workspaceID: documents.workspaceID, uploads: uploads)
         myPostScan = ScanFlowModel(workspaceID: documents.workspaceID, uploads: uploads)
         allPostScan = ScanFlowModel(workspaceID: documents.workspaceID, uploads: uploads)

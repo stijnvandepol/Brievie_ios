@@ -10,14 +10,25 @@ import Foundation
 public enum MultipartBodyWriter {
     /// - Returns: the number of bytes written.
     public static func write(
-        clientID: UUID, pages: [ScannedPage], boundary: String, maxTextCharacters: Int, to file: URL
+        clientID: UUID, pages: [ScannedPage], document: OwnDocumentUpload? = nil, boundary: String,
+        maxTextCharacters: Int, to file: URL
     ) throws -> Int64 {
-        let metadata = Components.Schemas.UploadMetadataIn(
-            clientId: clientID.uuidString.lowercased(),
-            pages: pages.map { page in
-                .init(sha256: sha256Hex(page.jpeg), text: cut(page.text, maxCodePoints: maxTextCharacters))
-            }
-        )
+        let pageMeta: [Components.Schemas.PageMetaIn] = pages.map { page in
+            .init(sha256: sha256Hex(page.jpeg), text: cut(page.text, maxCodePoints: maxTextCharacters))
+        }
+        let clientId = clientID.uuidString.lowercased()
+        // A letter sends only what it always sent: an older server reads it exactly as before.
+        let metadata = if let document {
+            Components.Schemas.UploadMetadataIn(
+                clientId: clientId, documentDate: document.documentDate?.iso, documentType: document.documentType,
+                expiresOn: document.expiresOn?.iso, kind: "document",
+                labelIds: document.labelIDs.map { $0.uuidString.lowercased() }, pages: pageMeta,
+                personIds: document.personIDs.map { $0.uuidString.lowercased() }, _private: document.isPrivate,
+                remindDays: document.remindDays, retainUntil: document.retainUntil?.iso, title: document.title
+            )
+        } else {
+            Components.Schemas.UploadMetadataIn(clientId: clientId, pages: pageMeta)
+        }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
 

@@ -146,6 +146,9 @@ private struct LetterColumn: View {
                 Text(letter.scanned)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                if let badge = letter.letterBadge {
+                    LetterStatusBadge(badge: badge)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             Button(action: open) {

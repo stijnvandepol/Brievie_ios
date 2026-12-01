@@ -199,6 +199,19 @@ import Testing
         ))
     }
 
+    @Test func pairingFromOutsideAsksToPairAtHome() async {
+        server.pair = { throw ServerError.other("pair_at_home") }
+        let model = makeModel()
+
+        await model.scanned(Self.validPayload)
+
+        #expect(model.phase == .failed(
+            message: "Koppel thuis of via je VPN. Van buitenaf kan koppelen niet, om je veilig te houden.",
+            canRetry: false
+        ))
+        #expect(secrets.read(.deviceToken) == nil)
+    }
+
     // MARK: - cancellation
 
     @Test func aCancelledPairingGoesBackToScanning() async {

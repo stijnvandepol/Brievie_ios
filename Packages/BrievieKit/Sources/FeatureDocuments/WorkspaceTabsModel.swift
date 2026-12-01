@@ -19,6 +19,8 @@ public final class WorkspaceTabsModel {
 
     /// The places of "Meer" (and of the iPad's sidebar below "Mijn taken"), in the web's order.
     public enum Place: Hashable, Sendable {
+        /// "Archief": every checked letter and own document (host archive plan).
+        case archive
         case allPost
         case labels
         case label(UUID)
@@ -31,6 +33,7 @@ public final class WorkspaceTabsModel {
         case inbox
         case myPost
         case tasks
+        case archive
         case allPost
         case labels
         case trash
@@ -102,7 +105,7 @@ public final class WorkspaceTabsModel {
         var items: [SidebarItem] = [.inbox]
         if myPostSupport != .notSupported { items.append(.myPost) }
         if hasTasks { items.append(.tasks) }
-        items += [.allPost, .labels]
+        items += [.archive, .allPost, .labels]
         if hasTrash { items.append(.trash) }
         return items
     }

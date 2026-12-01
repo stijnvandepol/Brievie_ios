@@ -6,6 +6,7 @@ import SwiftUI
 /// checked. Each workspace is a space of its own; no counts of other workspaces are shown here.
 public struct WorkspacePickerSheet: View {
     private let model: WorkspacesModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     public init(model: WorkspacesModel) {
         self.model = model
@@ -26,7 +27,8 @@ public struct WorkspacePickerSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        // At an accessibility size half a screen holds barely one row: open the sheet full height.
+        .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         .presentationDragIndicator(.visible)
     }
 }
@@ -55,6 +57,7 @@ struct WorkspacePickerList: View {
     let rows: [WorkspacesModel.Row]
     let currentWorkspaceID: UUID?
     let choose: (UUID) -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         List {
@@ -76,21 +79,24 @@ struct WorkspacePickerList: View {
         return Button {
             choose(row.id)
         } label: {
-            HStack(spacing: 12) {
-                WorkspaceInitial(name: row.name)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(row.name)
-                        .font(.headline)
-                    Text(row.subtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if isCurrent {
-                    Image(systemName: "checkmark")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.tint)
-                        .accessibilityHidden(true)
+            Group {
+                // At an accessibility size the initial is as wide as a third of the screen: beside it the name
+                // wrapped a few letters per line. The initial and the check then stand above the full-width texts.
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            WorkspaceInitial(name: row.name)
+                            Spacer(minLength: 8)
+                            checkmark(isCurrent)
+                        }
+                        texts(row)
+                    }
+                } else {
+                    HStack(spacing: 12) {
+                        WorkspaceInitial(name: row.name)
+                        texts(row)
+                        checkmark(isCurrent)
+                    }
                 }
             }
             .padding(.vertical, 6)
@@ -100,6 +106,28 @@ struct WorkspacePickerList: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
         .accessibilityHint(isCurrent ? Text(verbatim: "") : Text("settings.workspace.hint", bundle: .module))
+    }
+
+    /// Name and kind with role, wrapping over as many lines as they need (never cut off).
+    private func texts(_ row: WorkspacesModel.Row) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(row.name)
+                .font(.headline)
+            Text(row.subtitle)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private func checkmark(_ isCurrent: Bool) -> some View {
+        if isCurrent {
+            Image(systemName: "checkmark")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.tint)
+                .accessibilityHidden(true)
+        }
     }
 }
 

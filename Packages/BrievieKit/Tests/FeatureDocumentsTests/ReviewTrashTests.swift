@@ -33,6 +33,37 @@ import Testing
         #expect(!model.asksToTrash)
     }
 
+    @Test func theQuestionNamesTheKeepDateAndTheKind() async throws {
+        let model = try harness.model(trashAvailable: true)
+        await model.load()
+        #expect(model.trashQuestion == DocumentStrings.trashQuestion)
+
+        harness.answer { id in
+            let base = DocumentFixtures.detail(id: id, status: .done)
+            var summary = base.summary
+            summary.archive = DocumentArchiveFields(kind: .document, title: "Polis")
+            return DocumentDetail(
+                summary: summary, failureCode: "", summaryText: "", summaryByAI: false, pageTexts: [],
+                proposals: [], tasks: []
+            )
+        }
+        await model.load()
+        #expect(model.trashQuestion == DocumentStrings.trashDocumentQuestion)
+
+        harness.answer { id in
+            let base = DocumentFixtures.detail(id: id, status: .done)
+            var summary = base.summary
+            summary.archive = DocumentArchiveFields(retainUntil: CalendarDate(year: 2031, month: 1, day: 1))
+            return DocumentDetail(
+                summary: summary, failureCode: "", summaryText: "", summaryByAI: false, pageTexts: [],
+                proposals: [], tasks: []
+            )
+        }
+        await model.load()
+        #expect(model.trashQuestion.hasPrefix("Bewaren tot "))
+        #expect(model.trashQuestion.hasSuffix(". Weet je het zeker?"))
+    }
+
     @Test func aViewerOrAServerWithoutTrashHasNoDelete() async throws {
         let viewer = try harness.model(canEdit: false, trashAvailable: true)
         await viewer.load()

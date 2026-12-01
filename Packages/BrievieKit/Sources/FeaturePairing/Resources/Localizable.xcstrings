@@ -205,13 +205,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can only pair at home or through VPN. Try again when you are at home or have VPN on."
+            "value": "Pair at home or through your VPN. Pairing from outside is not possible, to keep you safe."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Koppelen kan alleen thuis of via VPN. Probeer het opnieuw als je thuis bent of VPN aan hebt."
+            "value": "Koppel thuis of via je VPN. Van buitenaf kan koppelen niet, om je veilig te houden."
           }
         }
       }

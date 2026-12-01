@@ -51,9 +51,18 @@ public actor UploadCoordinator {
 
     /// Writes the scan to the queue and starts its upload. The scan is safe on disk when this returns.
     public func enqueue(pages: [ScannedPage], workspaceID: UUID) async throws(UploadQueueError) -> UploadItem {
+        try await enqueue(pages: pages, workspaceID: workspaceID, document: nil)
+    }
+
+    /// The same for an own document (`document`), or a letter with `nil`.
+    public func enqueue(
+        pages: [ScannedPage], workspaceID: UUID, document: OwnDocumentUpload?
+    ) async throws(UploadQueueError) -> UploadItem {
         let paired = current()
         let deviceID = paired?.connection.deviceID ?? Self.noDevice
-        var item = try await store.enqueue(pages: pages, workspaceID: workspaceID, deviceID: deviceID)
+        var item = try await store.enqueue(
+            pages: pages, workspaceID: workspaceID, deviceID: deviceID, document: document
+        )
         if let serverID = paired?.connection.serverID {
             item.serverID = serverID
             try? await store.update(item)
