@@ -61,7 +61,7 @@ let package = Package(
             path: "Tests",
             exclude: [
                 "BrievieScanTests", "FeatureDocumentsTests", "FeaturePairingTests", "FeatureWorkspaceTests",
-                "LokaalSpikeTests", "Fixtures/make-certs.sh"
+                "Fixtures/make-certs.sh"
             ],
             sources: ["BrievieCoreTests"],
             resources: [.copy("Fixtures")]
@@ -75,8 +75,6 @@ let package = Package(
         .testTarget(
             name: "FeatureDocumentsTests", dependencies: ["FeatureDocuments", "BrievieCore", "BrievieScan", "BrievieUI"]
         ),
-        // THROWAWAY (Lokaal L0 spike): measurement only, deleted after the numbers are in docs/DECISIONS.md.
-        .testTarget(name: "LokaalSpikeTests"),
         .testTarget(name: "FeaturePairingTests", dependencies: ["FeaturePairing", "BrievieCore"]),
         .testTarget(name: "FeatureWorkspaceTests", dependencies: ["FeatureWorkspace", "BrievieCore", "BrievieScan"])
     ]

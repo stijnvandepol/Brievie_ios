@@ -356,3 +356,39 @@ Design: host `docs/superpowers/specs/2026-11-21-navigatie-en-persoonlijke-inbox-
   picker with one and two workspaces, Mijn post's cards and round actions, swipe Gelezen/Ongelezen, "Alleen
   ongelezen", Zoeken opening the search of Alle post, Blijft liggen, Labels, the iPad sidebar, and VoiceOver and the
   largest Dynamic Type on all of them.
+
+## Lokaal storage spike L0 (2026-12-09)
+
+Plan: host-design `docs/superpowers/plans/2026-12-09-brievie-lokaal.md`, Task 1. Measured in GitHub CI (run 48285962924, PR #31,
+`macos-26`, Xcode 26.6, SQLite 3.51.0), by XCTest-style Swift Testing on macOS (`swift test`) and on the iPhone 17 simulator
+(`xcodebuild test`, unhosted). Data: 10,000 letters of 3,000 characters (text and `searchText` both stored, 485 hits for two
+common words), on disk, median of 10 runs, a new `ModelContext` per run. The spike code is in the history of PR #31 (first
+commit) and was removed again. **None of these numbers is from a phone**: CI has no device.
+
+- **FTS5 is available.** `sqlite3_compileoption_used("ENABLE_FTS5")` is 1 and `CREATE VIRTUAL TABLE ... USING fts5(... unicode61
+  remove_diacritics 2)` works, on macOS and in the iOS simulator runtime. Not checked on a device (the same SQLite is expected).
+  FTS5 `MATCH` of two common words over the same 10,000 letters: median 0.2 ms (in-memory index; the on-disk size and the cost of
+  keeping the index current were not measured).
+- **SwiftData predicate search** (`searchText.contains(a) && searchText.contains(b)`, `trashedAt == nil`):
+
+  | Case | macOS runner | iOS simulator |
+  |---|---|---|
+  | two common words, full objects (485 hits) | 198 ms | 239 ms |
+  | the same, list columns only (`propertiesToFetch`) | 225 ms | 310 ms |
+  | two rare words (50 hits) | 160 ms | 227 ms |
+  | no match (full scan) | 161 ms | 195 ms |
+  | one common word (2,235 hits) | 224 ms | 280 ms |
+
+  Inserting the 10,000 letters took 2.3 s (batches of 500). Every case is a scan of about 60 MB.
+- **Data Protection could not be measured in CI.** The simulator returns no `protectionKey` at all for the directory or any store
+  file (also after `setAttributes`); macOS reports `NSFileProtectionCompleteUntilFirstUserAuthentication` everywhere and ignores
+  `.complete`. Whether a SwiftData store and its `-wal`/`-shm` inherit `complete` from the directory is therefore still **not
+  verified**; only a device can show it.
+
+Choice (plan rule: predicate under 300 ms, otherwise FTS5):
+
+- **Search: build Task 6 on FTS5** (`LocalSearchIndex` behind the same protocol). The predicate scan is already 200 to 310 ms on a
+  desktop-class runner at the size the spec names, so a phone will not stay under 300 ms, and the cost grows with every letter.
+  Confirm on a device if one is at hand, but do not wait for it.
+- **Protection: set `complete` on the directory and on every store file after every store open** (the spec's fallback), and
+  read it back; keep the "protection class of the archive" check as a device check in Open items of Task 7.
