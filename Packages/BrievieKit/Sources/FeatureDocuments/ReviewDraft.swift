@@ -36,6 +36,46 @@ public struct ValueOrigin: Equatable, Sendable {
     public var isToday = false
 }
 
+/// What made the proposals a draft was pre-filled from.
+public enum ProposalSource: Equatable, Sendable {
+    /// No proposals: the user fills the letter in by hand.
+    case none
+    /// An AI service read the letter (also when only some proposals came from it).
+    case ai
+    /// Every proposal was found in the letter's text without AI (the server's plain reading, provider "plain").
+    case text
+
+    /// The `Proposal.provider` of a value the server found in the text without an AI service.
+    static let plainProvider = "plain"
+
+    init(_ proposals: [Proposal]) {
+        if proposals.isEmpty {
+            self = .none
+        } else if proposals.allSatisfy({ $0.provider == Self.plainProvider }) {
+            self = .text
+        } else {
+            self = .ai
+        }
+    }
+
+    /// The note above the review: AI wording only for what an AI proposed (spec 14), never for plain reading.
+    var note: String? {
+        switch self {
+        case .none: nil
+        case .ai: DocumentStrings.aiProposalsNote
+        case .text: DocumentStrings.textProposalsNote
+        }
+    }
+
+    /// Sparkles mean AI; a value found in the text gets the magnifier the review uses for "Waar staat dit?".
+    var noteIcon: String {
+        switch self {
+        case .ai: "sparkles"
+        case .none, .text: "text.magnifyingglass"
+        }
+    }
+}
+
 /// What "today" is for a letter date that starts empty: the day it is now in the user's time zone.
 public struct TodayClock: Sendable {
     let now: @Sendable () -> Date
@@ -78,8 +118,12 @@ extension ReviewModel {
 
         public var summaryIsByAI: Bool { !aiSummary.isEmpty && summary == aiSummary }
 
-        /// The draft was pre-filled from AI proposals (as opposed to started empty, by hand).
-        public internal(set) var isFromAI = false
+        /// What made the proposals the draft was pre-filled from.
+        public internal(set) var proposalSource = ProposalSource.none
+
+        /// The draft was pre-filled from AI proposals (as opposed to started empty, by hand, or found in the
+        /// text without AI).
+        public var isFromAI: Bool { proposalSource == .ai }
 
         /// The origin of a field while it still holds the pre-filled value. A value the user changed is
         /// theirs: it has no quote and no mark; typing the original back brings them back.
@@ -150,7 +194,7 @@ extension ReviewModel {
         let proposals = detail.proposals
         var draft = Draft()
         draft.organise = OrganiseDraft(detail: detail)
-        draft.isFromAI = !proposals.isEmpty
+        draft.proposalSource = ProposalSource(proposals)
         for proposal in proposals where proposal.group == 0 {
             addDocumentValue(proposal, to: &draft)
         }

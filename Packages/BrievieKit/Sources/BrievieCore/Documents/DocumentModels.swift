@@ -32,6 +32,8 @@ public struct DocumentSummary: Equatable, Sendable, Identifiable {
     /// The sender the AI proposed for a letter waiting for review; empty when the server does not list it (before
     /// host PR #25) or has none. A proposal, never the confirmed `sender`.
     public let proposedSender: String
+    /// The open proposals were found in the text without AI (plain reading; false before host PR #146).
+    public let proposedFromText: Bool
     /// How many open duplicate pairs this letter is in (0 from a server before host PR #34).
     public let openDuplicateCount: Int
     /// "Ongelezen": the member has not opened this letter yet (false from a server before host PR #44).
@@ -56,9 +58,9 @@ public struct DocumentSummary: Equatable, Sendable, Identifiable {
         documentType: String, letterDate: CalendarDate?, inboxState: InboxState = .sorted,
         addresseeIDs: [UUID] = [], labelIDs: [UUID] = [], openSuggestionCount: Int = 0,
         confirmedByAI: Bool = false, autoLabelIDs: [UUID] = [], autoAddresseeIDs: [UUID] = [],
-        proposedSender: String = "", openDuplicateCount: Int = 0, isUnread: Bool = false,
-        letterStatus: LetterStatus = .none, isOverdue: Bool = false, waitingUntil: CalendarDate? = nil,
-        archive: DocumentArchiveFields = DocumentArchiveFields()
+        proposedSender: String = "", proposedFromText: Bool = false, openDuplicateCount: Int = 0,
+        isUnread: Bool = false, letterStatus: LetterStatus = .none, isOverdue: Bool = false,
+        waitingUntil: CalendarDate? = nil, archive: DocumentArchiveFields = DocumentArchiveFields()
     ) {
         self.id = id
         self.clientID = clientID
@@ -76,6 +78,7 @@ public struct DocumentSummary: Equatable, Sendable, Identifiable {
         self.autoLabelIDs = autoLabelIDs
         self.autoAddresseeIDs = autoAddresseeIDs
         self.proposedSender = proposedSender
+        self.proposedFromText = proposedFromText
         self.openDuplicateCount = openDuplicateCount
         self.isUnread = isUnread
         self.letterStatus = letterStatus
@@ -86,34 +89,6 @@ public struct DocumentSummary: Equatable, Sendable, Identifiable {
 
     /// An own document (not post).
     public var isOwnDocument: Bool { archive.kind == .document }
-}
-
-/// One value the server proposes for a document, with where it was read and how sure the AI is.
-public struct Proposal: Equatable, Sendable {
-    public let field: String
-    /// 0 for values about the document; 1...n ties the values of one proposed action together.
-    public let group: Int
-    public let value: String
-    /// The words in the letter the value was read from; empty for generated text.
-    public let quote: String
-    public let confidence: Decimal
-    public let needsAttention: Bool
-    public let provider: String
-    public let model: String
-
-    public init(
-        field: String, group: Int, value: String, quote: String, confidence: Decimal, needsAttention: Bool,
-        provider: String, model: String
-    ) {
-        self.field = field
-        self.group = group
-        self.value = value
-        self.quote = quote
-        self.confidence = confidence
-        self.needsAttention = needsAttention
-        self.provider = provider
-        self.model = model
-    }
 }
 
 public struct DocumentDetail: Equatable, Sendable {

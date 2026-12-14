@@ -16,7 +16,7 @@ extension DocumentsModel {
         public let labels: [DocumentLabel]
         /// The server has open proposals for addressees or labels.
         public let hasSuggestions: Bool
-        /// `title` is the sender the AI proposed, not a confirmed one: shown as "(voorstel)", never as a fact.
+        /// `title` is a proposed sender (by the AI or found in the text), not a confirmed one: "(voorstel)".
         public let titleIsProposal: Bool
         /// The AI confirmed the letter, or put a label or name on it, by itself: "Automatisch door AI".
         public let isAutomatic: Bool
@@ -313,7 +313,7 @@ extension DocumentsModel {
     /// A letter the server read but nobody checked yet has no sender in the list (the AI's proposal is only in
     /// the detail): it is named by the time it came in, so letters of one day can be told apart.
     /// The row's title and whether it is a proposal: the confirmed sender; for a letter to check without one the
-    /// sender the AI proposed (when the server lists it), else the time it came in.
+    /// proposed sender (when the server lists it), else the time it came in.
     static func title(of document: DocumentSummary, status: RowStatus) -> (String, isProposal: Bool) {
         // An own document is named by its title ("Paspoort"), a letter by its sender.
         if document.isOwnDocument, !document.archive.title.isEmpty { return (document.archive.title, false) }

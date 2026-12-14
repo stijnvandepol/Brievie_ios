@@ -356,3 +356,9 @@ Design: host `docs/superpowers/specs/2026-11-21-navigatie-en-persoonlijke-inbox-
   picker with one and two workspaces, Mijn post's cards and round actions, swipe Gelezen/Ongelezen, "Alleen
   ongelezen", Zoeken opening the search of Alle post, Blijft liggen, Labels, the iPad sidebar, and VoiceOver and the
   largest Dynamic Type on all of them.
+
+## Proposals found in the text (2026-12-14)
+
+- A review whose proposals all have `provider == "plain"` (host PR #146: read without AI) says "Gevonden in de
+  tekst" instead of "Ingevuld door AI"; one AI proposal among them keeps the AI note. `proposed_from_text` on a summary
+  is decoded (false from an older server) but changes nothing visible: the list row only says "(voorstel)".

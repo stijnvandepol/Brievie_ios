@@ -162,9 +162,9 @@ public struct ReviewView: View {
                 ) { Task { await model.retryProcessing() } }
             }
         }
-        if model.draft.isFromAI {
+        if let note = model.draft.proposalSource.note {
             Section {
-                Label(DocumentStrings.aiProposalsNote, systemImage: "sparkles")
+                Label(note, systemImage: model.draft.proposalSource.noteIcon)
                     .font(.subheadline)
             }
         }

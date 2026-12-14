@@ -127,7 +127,8 @@ private extension LingeringLetter {
                     confirmedByAI: letter.confirmedByAi, labelIDs: letter.autoLabelIds,
                     addresseeIDs: letter.autoAddresseeIds
                 ),
-                proposedSender: letter.proposedSender, openDuplicateCount: letter.openDuplicateCount,
+                proposedSender: letter.proposedSender, proposedFromText: letter.proposedFromText,
+                openDuplicateCount: letter.openDuplicateCount,
                 unread: letter.unread,
                 archive: ArchiveAPIFields(letter)
             ),
