@@ -5275,6 +5275,24 @@
         }
       }
     },
+    "review.text.note": {
+      "comment": "Shown above a review the server pre-filled from the letter's text without AI (plain reading).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found in the text. Check that it's right before you confirm."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gevonden in de tekst. Controleer of het klopt voordat je bevestigt."
+          }
+        }
+      }
+    },
     "review.title": {
       "comment": "Title of the review screen.",
       "extractionState": "manual",

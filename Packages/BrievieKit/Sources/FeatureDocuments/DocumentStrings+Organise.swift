@@ -13,6 +13,12 @@ extension DocumentStrings {
         defaultValue: "Voorstel van AI",
         bundle: .module
     )
+    /// Above a review the server pre-filled from the letter's text without AI (plain reading).
+    static let textProposalsNote = String(
+        localized: "review.text.note",
+        defaultValue: "Gevonden in de tekst. Controleer of het klopt voordat je bevestigt.",
+        bundle: .module
+    )
     static let originNameMatch = String(
         localized: "review.organise.origin.nameMatch",
         defaultValue: "Herkend in de brief",
@@ -111,6 +117,7 @@ extension DocumentStrings {
         "review.organise.addressees": addressees,
         "review.organise.labels": labels,
         "review.organise.origin.ai": originAI,
+        "review.text.note": textProposalsNote,
         "review.organise.origin.nameMatch": originNameMatch,
         "review.organise.origin.rule": originRuleFormat,
         "review.organise.noAddressee": noAddressee,

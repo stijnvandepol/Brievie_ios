@@ -102,6 +102,13 @@ extension LiveBrievieServer {
     }
 }
 
+/// What the AI did by itself; a server before the autopilot leaves all three out, which reads as nothing.
+struct AutomaticMarks {
+    let confirmedByAI: Bool?
+    let labelIDs: [String]?
+    let addresseeIDs: [String]?
+}
+
 /// A letter's status fields (host PR #50); a server before that leaves all three out, which reads as no status.
 struct LetterStatusFields {
     var letterStatus: String?

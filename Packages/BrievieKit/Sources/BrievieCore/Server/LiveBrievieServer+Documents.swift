@@ -241,7 +241,8 @@ private extension DocumentSearchHit {
                 automatic: AutomaticMarks(
                     confirmedByAI: hit.confirmedByAi, labelIDs: hit.autoLabelIds, addresseeIDs: hit.autoAddresseeIds
                 ),
-                proposedSender: hit.proposedSender, openDuplicateCount: hit.openDuplicateCount,
+                proposedSender: hit.proposedSender, proposedFromText: hit.proposedFromText,
+                openDuplicateCount: hit.openDuplicateCount,
                 letter: LetterStatusFields(
                     letterStatus: hit.letterStatus, overdue: hit.overdue, waitingUntil: hit.waitingUntil
                 ),
@@ -263,7 +264,8 @@ extension DocumentSummary {
                 confirmedByAI: summary.confirmedByAi, labelIDs: summary.autoLabelIds,
                 addresseeIDs: summary.autoAddresseeIds
             ),
-            proposedSender: summary.proposedSender, openDuplicateCount: summary.openDuplicateCount,
+            proposedSender: summary.proposedSender, proposedFromText: summary.proposedFromText,
+                openDuplicateCount: summary.openDuplicateCount,
             unread: summary.unread,
             letter: LetterStatusFields(
                 letterStatus: summary.letterStatus, overdue: summary.overdue, waitingUntil: summary.waitingUntil
@@ -278,8 +280,8 @@ extension DocumentSummary {
         apiID: String, clientID: String, status: String, pageCount: Int, createdAt: Date, sender: String,
         documentType: String, letterDate: String?, inboxState: String?, addresseeIDs: [String]?,
         labelIDs: [String]?, openSuggestionCount: Int?, automatic: AutomaticMarks, proposedSender: String?,
-        openDuplicateCount: Int?, unread: Bool? = nil, letter: LetterStatusFields = LetterStatusFields(),
-        archive: ArchiveAPIFields = ArchiveAPIFields()
+        proposedFromText: Bool? = nil, openDuplicateCount: Int?, unread: Bool? = nil,
+        letter: LetterStatusFields = LetterStatusFields(), archive: ArchiveAPIFields = ArchiveAPIFields()
     ) throws(ServerError) {
         guard let id = UUID(uuidString: apiID), let clientID = UUID(uuidString: clientID) else {
             throw .incompatible
@@ -294,19 +296,13 @@ extension DocumentSummary {
             confirmedByAI: automatic.confirmedByAI ?? false,
             autoLabelIDs: try uuids(automatic.labelIDs ?? []),
             autoAddresseeIDs: try uuids(automatic.addresseeIDs ?? []),
-            proposedSender: proposedSender ?? "", openDuplicateCount: openDuplicateCount ?? 0,
+            proposedSender: proposedSender ?? "", proposedFromText: proposedFromText ?? false,
+            openDuplicateCount: openDuplicateCount ?? 0,
             isUnread: unread ?? false, letterStatus: LetterStatus(api: letter.letterStatus),
             isOverdue: letter.overdue ?? false, waitingUntil: letter.waitingUntil.flatMap(CalendarDate.init(iso:)),
             archive: archive.fields
         )
     }
-}
-
-/// What the AI did by itself; a server before the autopilot leaves all three out, which reads as nothing.
-struct AutomaticMarks {
-    let confirmedByAI: Bool?
-    let labelIDs: [String]?
-    let addresseeIDs: [String]?
 }
 
 private extension Suggestion {
@@ -341,7 +337,8 @@ extension DocumentDetail {
                 confirmedByAI: document.confirmedByAi, labelIDs: document.autoLabelIds,
                 addresseeIDs: document.autoAddresseeIds
             ),
-            proposedSender: document.proposedSender, openDuplicateCount: document.openDuplicateCount,
+            proposedSender: document.proposedSender, proposedFromText: document.proposedFromText,
+                openDuplicateCount: document.openDuplicateCount,
             unread: document.unread,
             letter: LetterStatusFields(
                 letterStatus: document.letterStatus, overdue: document.overdue, waitingUntil: document.waitingUntil
