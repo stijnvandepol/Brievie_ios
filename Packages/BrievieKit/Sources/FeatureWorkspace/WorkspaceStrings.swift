@@ -23,6 +23,14 @@ enum WorkspaceStrings {
             """,
         bundle: .module
     )
+    static let incompatible = String(
+        localized: "workspaces.error.incompatible",
+        defaultValue: """
+            De server antwoordde op een manier die de app niet begrijpt. Probeer het later opnieuw. \
+            Blijft dit gebeuren, werk dan de app of de server bij.
+            """,
+        bundle: .module
+    )
     static let secondFactorRequired = String(
         localized: "error.secondFactorRequired",
         defaultValue: "Stel eerst tweestapsverificatie in op de webinterface.",
@@ -217,6 +225,7 @@ enum WorkspaceStrings {
         "workspaces.role.viewer": roleViewer,
         "workspaces.error.unreachable": unreachable,
         "workspaces.error.notVerified": notVerified,
+        "workspaces.error.incompatible": incompatible,
         "error.generic": generic,
         "error.secondFactorRequired": secondFactorRequired,
         "workspaces.unpair.message": unpairMessage,

@@ -329,12 +329,23 @@ public final class WorkspacesModel {
             } catch is CancellationError {
                 return .cancelled
             } catch {
-                return .failed(message: WorkspaceStrings.generic)
+                return .failed(message: Self.message(for: error))
             }
         }
         if Task.isCancelled { return .cancelled }
         if sawUntrusted { return .failed(message: WorkspaceStrings.notVerified) }
         return .failed(message: sawForeign401 ? WorkspaceStrings.generic : WorkspaceStrings.unreachable)
+    }
+}
+
+extension WorkspacesModel {
+    /// A failure that is no network, trust or revocation matter. An answer this app version cannot read (or a path
+    /// the server lacks) is named as such; the cause may be a proxy page, so the text says retry, then update.
+    fileprivate static func message(for error: any Error) -> String {
+        switch error as? ServerError {
+        case .incompatible, .other("http_404"): WorkspaceStrings.incompatible
+        default: WorkspaceStrings.generic
+        }
     }
 }
 

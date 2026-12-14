@@ -991,6 +991,24 @@
         }
       }
     },
+    "documents.error.incompatible": {
+      "comment": "Server answer the app cannot read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server answered in a way the app doesn't understand. Try again later. If this keeps happening, update the app or the server."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De server antwoordde op een manier die de app niet begrijpt. Probeer het later opnieuw. Blijft dit gebeuren, werk dan de app of de server bij."
+          }
+        }
+      }
+    },
     "documents.error.notFound": {
       "comment": "The document was removed on the server.",
       "extractionState": "manual",

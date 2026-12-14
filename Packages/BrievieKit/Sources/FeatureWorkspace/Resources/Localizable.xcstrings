@@ -55,6 +55,114 @@
         }
       }
     },
+    "licenses.footer.symbols": {
+      "comment": "Footer: icons are Apple SF Symbols.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The icons come from Apple SF Symbols."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De pictogrammen komen uit SF Symbols van Apple."
+          }
+        }
+      }
+    },
+    "licenses.intro": {
+      "comment": "Licences screen intro.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brievie is free software (AGPL-3.0 or later). The app also uses parts made by others. Below is the licence of each."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brievie is vrije software (AGPL-3.0 of nieuwer). De app gebruikt ook onderdelen van anderen. Hieronder staat onder welke licentie."
+          }
+        }
+      }
+    },
+    "licenses.section.app": {
+      "comment": "Licences section: the app itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app"
+          }
+        }
+      }
+    },
+    "licenses.section.parts": {
+      "comment": "Licences section: third-party packages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parts made by others"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderdelen van anderen"
+          }
+        }
+      }
+    },
+    "licenses.source": {
+      "comment": "Link to the source code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View the source code"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekijk de broncode"
+          }
+        }
+      }
+    },
+    "licenses.title": {
+      "comment": "Licences screen title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licences"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenties"
+          }
+        }
+      }
+    },
     "reminders.denied": {
       "comment": "Notifications were refused (in the prompt or in Settings).",
       "extractionState": "manual",
@@ -393,6 +501,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meldingen voor termijnen"
+          }
+        }
+      }
+    },
+    "settings.licenses.link": {
+      "comment": "Row that opens the licences screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licences"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenties"
+          }
+        }
+      }
+    },
+    "settings.section.about": {
+      "comment": "Settings section header.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Brievie"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over Brievie"
           }
         }
       }
@@ -933,6 +1077,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je hebt nog geen werkruimtes."
+          }
+        }
+      }
+    },
+    "workspaces.error.incompatible": {
+      "comment": "Server answer the app cannot read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server answered in a way the app doesn't understand. Try again later. If this keeps happening, update the app or the server."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De server antwoordde op een manier die de app niet begrijpt. Probeer het later opnieuw. Blijft dit gebeuren, werk dan de app of de server bij."
           }
         }
       }

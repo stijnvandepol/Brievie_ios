@@ -50,6 +50,9 @@ public enum DocumentsError: Error, Equatable, Sendable {
     case cannotMakePublic
     /// The account must set up two-step verification on the web first; the pairing stays (no revocation).
     case secondFactorRequired
+    /// The server answered, but not in a way this app version reads: another API generation, a proxy's own page, an
+    /// oversized page image. Not always a version gap.
+    case incompatible
     case cancelled
     case failed
 }
@@ -334,7 +337,11 @@ public struct WorkspaceDocuments: Sendable {
 
     /// A 429 asks to wait; anything else this seam does not sort is a plain failure.
     private static func otherFailure(_ error: any Error) -> DocumentsError {
-        (error as? ServerError) == .tooManyAttempts ? .tooManyRequests : .failed
+        switch error as? ServerError {
+        case .tooManyAttempts: .tooManyRequests
+        case .incompatible: .incompatible
+        default: .failed
+        }
     }
 
     private static func verdict(_ code: String) -> DocumentsError {
