@@ -84,6 +84,15 @@ extension DocumentStrings {
         bundle: .module
     )
 
+    static let incompatible = String(
+        localized: "documents.error.incompatible",
+        defaultValue: """
+            Deze versie van de app en je Brievie-server passen niet bij elkaar. \
+            Werk de app of de server bij.
+            """,
+        bundle: .module
+    )
+
     /// The strings of this part by catalog key, for the parity test (merged into `all`).
     static let list: [String: String] = [
         "documents.unknownSender": unknownSender,
@@ -95,6 +104,7 @@ extension DocumentStrings {
         "documents.summary.partial": summaryPartialFormat,
         "documents.inbox.footer": todoFooter,
         "documents.all.footer": allFooter,
+        "documents.error.incompatible": incompatible,
         "documents.inbox.empty.hintScan": todoEmptyHintScan,
         "documents.inbox.empty.hint": todoEmptyHint,
         "documents.inbox.showAll": showAllPost,

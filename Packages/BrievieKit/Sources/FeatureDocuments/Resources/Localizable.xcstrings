@@ -991,6 +991,24 @@
         }
       }
     },
+    "documents.error.incompatible": {
+      "comment": "Server and app versions do not match.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version of the app and your Brievie server don't match. Update the app or the server."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze versie van de app en je Brievie-server passen niet bij elkaar. Werk de app of de server bij."
+          }
+        }
+      }
+    },
     "documents.error.notFound": {
       "comment": "The document was removed on the server.",
       "extractionState": "manual",

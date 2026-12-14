@@ -301,6 +301,7 @@ extension DocumentsModel {
         case .busy: DocumentStrings.busy
         case .inTrash: DocumentStrings.inTrash
         case .secondFactorRequired: DocumentStrings.secondFactorRequired
+        case .incompatible, .notSupported: DocumentStrings.incompatible
         default: DocumentStrings.generic
         }
     }

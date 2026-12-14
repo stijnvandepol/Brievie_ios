@@ -68,6 +68,7 @@ struct SettingsList: View {
             }
             calendarSections
             serverSection
+            aboutSection
             // Its own section, last, away from everything else on the screen.
             unpairSection
         }
@@ -139,6 +140,19 @@ struct SettingsList: View {
 }
 
 extension SettingsList {
+    /// "Licenties": what the app is made of and under which licence.
+    private var aboutSection: some View {
+        Section {
+            NavigationLink {
+                LicensesView()
+            } label: {
+                Text("settings.licenses.link", bundle: .module)
+            }
+        } header: {
+            Text("settings.section.about", bundle: .module)
+        }
+    }
+
     private var unpairSection: some View {
         Section {
             Button(role: .destructive, action: unpair.request) {
