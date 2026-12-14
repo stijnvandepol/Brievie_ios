@@ -12,7 +12,8 @@ import Testing
         #expect(DocumentsModel.message(for: .failed) == DocumentStrings.generic)
     }
 
-    @Test func theMessageIsPlainDutch() {
-        #expect(DocumentStrings.incompatible.contains("Werk de app of de server bij"))
+    @Test func theMessageInvitesARetryFirst() {
+        #expect(DocumentStrings.incompatible.contains("Probeer het later opnieuw"))
+        #expect(DocumentStrings.incompatible.contains("werk dan de app of de server bij"))
     }
 }

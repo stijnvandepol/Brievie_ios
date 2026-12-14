@@ -50,7 +50,8 @@ public enum DocumentsError: Error, Equatable, Sendable {
     case cannotMakePublic
     /// The account must set up two-step verification on the web first; the pairing stays (no revocation).
     case secondFactorRequired
-    /// The server answered, but not in a way this app version reads (another API generation, or not Brievie).
+    /// The server answered, but not in a way this app version reads: another API generation, a proxy's own page, an
+    /// oversized page image. Not always a version gap.
     case incompatible
     case cancelled
     case failed

@@ -339,8 +339,8 @@ public final class WorkspacesModel {
 }
 
 extension WorkspacesModel {
-    /// A failure that is no network, trust or revocation matter. A server that answers in a way this app version
-    /// cannot read (or lacks the path) needs an update of the app or the server: a retry will not help.
+    /// A failure that is no network, trust or revocation matter. An answer this app version cannot read (or a path
+    /// the server lacks) is named as such; the cause may be a proxy page, so the text says retry, then update.
     fileprivate static func message(for error: any Error) -> String {
         switch error as? ServerError {
         case .incompatible, .other("http_404"): WorkspaceStrings.incompatible

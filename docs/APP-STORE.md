@@ -83,6 +83,8 @@ reviewer is not surprised. Screenshots are needed for iPhone 6.9" and, because t
 
 ## Review notes (App Store Connect, "Notes")
 
+This repository is public: the pairing link, code and demo address go only into App Store Connect, never into this file.
+
 > Brievie is the companion app of a self-hosted server (open source, https://github.com/stijnvandepol/Brievie_host).
 > It has no account system of its own and no in-app purchases. The user pairs the phone with their own server by
 > scanning a QR code shown on that server's web page, then scans paper letters, which the server organises.

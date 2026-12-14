@@ -40,6 +40,12 @@ import Testing
         #expect(text.contains("The SwiftOpenAPIGenerator Project"))
     }
 
+    @Test func aCopyrightLineOfAPackageWithANoticeIsInItsNotice() {
+        for entry in LicenseCatalog.packages where entry.resources.contains(where: { $0.hasPrefix("Notice-") }) {
+            #expect(entry.copyright.map(entry.text.contains) == true, "\(entry.id): copyright not in its notice")
+        }
+    }
+
     @Test func theAppEntryIsTheAGPLAndEqualsTheRepositoryLicence() throws {
         var root = URL(fileURLWithPath: #filePath)
         for _ in 0..<5 { root.deleteLastPathComponent() } // Tests/FeatureWorkspaceTests/File.swift -> repository

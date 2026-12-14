@@ -30,11 +30,11 @@ import Testing
         return model.state
     }
 
-    @Test func anUnreadableAnswerSaysTheVersionsDoNotMatch() async throws {
+    @Test func anUnreadableAnswerIsNamedAsSuch() async throws {
         #expect(try await load(throwing: .incompatible) == .failed(message: WorkspaceStrings.incompatible))
     }
 
-    @Test func aMissingPathSaysTheVersionsDoNotMatch() async throws {
+    @Test func aMissingPathIsNamedAsSuch() async throws {
         #expect(try await load(throwing: .other("http_404")) == .failed(message: WorkspaceStrings.incompatible))
     }
 

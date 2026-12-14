@@ -26,8 +26,8 @@ enum WorkspaceStrings {
     static let incompatible = String(
         localized: "workspaces.error.incompatible",
         defaultValue: """
-            Deze versie van de app en je Brievie-server passen niet bij elkaar. \
-            Werk de app of de server bij.
+            De server antwoordde op een manier die de app niet begrijpt. Probeer het later opnieuw. \
+            Blijft dit gebeuren, werk dan de app of de server bij.
             """,
         bundle: .module
     )
