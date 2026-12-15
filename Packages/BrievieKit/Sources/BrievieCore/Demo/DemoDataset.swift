@@ -22,6 +22,8 @@ struct DemoDataset: Sendable {
         var isReviewed: Bool
         var isUnread: Bool
         var trashedAt: Date?
+        /// "Privé maken": the letter's `restricted` visibility. Nothing else in the demo hides on it (one member).
+        var isPrivate = false
     }
 
     let today: CalendarDate
@@ -76,13 +78,14 @@ struct DemoDataset: Sendable {
     func summary(of letter: Letter) -> DocumentSummary {
         let proposedSender = letter.proposals.first { $0.field == "sender" }?.value ?? ""
         return DocumentSummary(
-            id: letter.id, clientID: letter.id, status: .done, pageCount: letter.pageTexts.count,
+            id: letter.id, clientID: letter.id, status: letter.isReviewed ? .done : .needsReview,
+            pageCount: letter.pageTexts.count,
             createdAt: letter.createdAt, sender: letter.sender, documentType: letter.documentType,
             letterDate: letter.letterDate, inboxState: letter.isReviewed ? .sorted : .review,
             addresseeIDs: letter.addresseeIDs, labelIDs: letter.labelIDs, openSuggestionCount: letter.suggestions.count,
             confirmedByAI: false, proposedSender: letter.isReviewed ? "" : proposedSender,
             isUnread: letter.isUnread, letterStatus: status(of: letter), isOverdue: isOverdue(letter),
-            waitingUntil: nil, archive: DocumentArchiveFields()
+            waitingUntil: nil, archive: DocumentArchiveFields(isPrivate: letter.isPrivate)
         )
     }
 
@@ -90,7 +93,7 @@ struct DemoDataset: Sendable {
         DocumentDetail(
             summary: summary(of: letter), failureCode: "", summaryText: letter.summaryText,
             summaryByAI: letter.summaryByAI, pageTexts: letter.pageTexts, proposals: letter.proposals,
-            tasks: letter.tasks, suggestions: letter.suggestions, canMakePublic: false, sharedUserIDs: []
+            tasks: letter.tasks, suggestions: letter.suggestions, canMakePublic: letter.isPrivate, sharedUserIDs: []
         )
     }
 
@@ -164,6 +167,13 @@ struct DemoDataset: Sendable {
         letters[slot].proposals = []
         letters[slot].suggestions = []
         letters[slot].isReviewed = true
+        return true
+    }
+
+    /// "Privé maken" and "Niet meer privé".
+    mutating func setPrivate(_ id: UUID, _ isPrivate: Bool) -> Bool {
+        guard let slot = index(of: id) else { return false }
+        letters[slot].isPrivate = isPrivate
         return true
     }
 

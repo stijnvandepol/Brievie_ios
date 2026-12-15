@@ -12,20 +12,40 @@ extension DemoDocumentServer {
                 let proposed = letter.proposals.first { $0.field == "sender" }?.value ?? ""
                 let sender = letter.isReviewed ? letter.sender : proposed
                 let text = ([sender, letter.summaryText] + letter.pageTexts).joined(separator: "\n")
-                guard let range = text.lowercased().range(of: needle) else { return nil }
-                let found = text.index(text.startIndex, offsetBy: text.lowercased().distance(
-                    from: text.lowercased().startIndex, to: range.lowerBound
-                ))
-                let end = text.index(found, offsetBy: needle.count, limitedBy: text.endIndex) ?? text.endIndex
-                let before = String(text[..<found].suffix(30))
-                let after = String(text[end...].prefix(40))
-                return DocumentSearchHit(document: data.summary(of: letter), snippet: [
-                    SnippetPart(text: before, isHit: false), SnippetPart(text: String(text[found..<end]), isHit: true),
-                    SnippetPart(text: after, isHit: false)
-                ])
+                guard let range = text.range(of: needle, options: .caseInsensitive) else { return nil }
+                return DocumentSearchHit(
+                    document: data.summary(of: letter), snippet: Self.snippet(of: text, around: range)
+                )
             }
             return DocumentSearchPage(hits: hits)
         }
+    }
+
+    /// The hit with some words around it: the cut ends fall on a word boundary (never "ecember 2026"), and a cut is
+    /// marked with "…". Line breaks become spaces.
+    static func snippet(
+        of text: String, around hit: Range<String.Index>, before: Int = 30, after: Int = 40
+    ) -> [SnippetPart] {
+        let head = Array(String(text[..<hit.lowerBound]).replacingOccurrences(of: "\n", with: " "))
+        let tail = Array(String(text[hit.upperBound...]).replacingOccurrences(of: "\n", with: " "))
+        var lead = String(head.suffix(before))
+        if head.count > before {
+            // The first word is cut unless the cut fell right at a space: leave that part out.
+            let atSpace = head[head.count - before - 1] == " " || head[head.count - before] == " "
+            if !atSpace, let space = lead.firstIndex(of: " ") { lead = String(lead[space...]) }
+            lead = "…" + String(lead.drop { $0 == " " })
+        }
+        var trail = String(tail.prefix(after))
+        if tail.count > after {
+            let atSpace = tail[after] == " " || tail[after - 1] == " "
+            if !atSpace, let space = trail.lastIndex(of: " ") { trail = String(trail[..<space]) }
+            while trail.last == " " { trail.removeLast() }
+            trail += "…"
+        }
+        return [
+            SnippetPart(text: lead, isHit: false), SnippetPart(text: String(text[hit]), isHit: true),
+            SnippetPart(text: trail, isHit: false)
+        ]
     }
 
     // MARK: - Trash
@@ -103,6 +123,11 @@ extension DemoDocumentServer {
     public func setVisibility(
         _ id: UUID, isPrivate: Bool, sharedUserIDs: [UUID], in scope: DocumentScope
     ) async throws -> DocumentVisibility {
-        DocumentVisibility(isPrivate: isPrivate, readerNames: [], sharedUserIDs: sharedUserIDs, canRead: true)
+        try change { data in
+            guard data.setPrivate(id, isPrivate) else { throw Self.notFound }
+            return DocumentVisibility(
+                isPrivate: isPrivate, readerNames: [], sharedUserIDs: sharedUserIDs, canRead: true
+            )
+        }
     }
 }
