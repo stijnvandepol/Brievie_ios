@@ -20,8 +20,9 @@ owner. Keep the claims below true: the app has no offline reading (no document c
 
 ### Description NL
 
-> Brievie werkt alleen samen met een Brievie-server die je zelf draait, thuis of op kantoor. Zonder die server kan de
-> app niets tonen. Meer over de server en de installatie: brievie.com.
+> Brievie is de app bij een Brievie-server die je zelf draait, thuis of op kantoor. Om echte post te scannen heb je die
+> server nodig. Heb je die nog niet? Tik op het eerste scherm op "Demo bekijken" en probeer de app met voorbeeldbrieven.
+> Er wordt dan niets verstuurd of bewaard. Meer over de server en de installatie: brievie.com.
 >
 > Vergeet nooit meer een brief.
 >
@@ -44,14 +45,15 @@ owner. Keep the claims below true: the app has no offline reading (no document c
 > - Ontkoppelen kan altijd in de instellingen.
 >
 > Voor Nederlandse post: brieven van de Belastingdienst, je gemeente, je zorgverzekeraar en andere organisaties.
-> Brievie geeft geen juridisch of financieel advies; kijk bij een belangrijke datum altijd zelf in de brief.
+> De voorbeeldbrieven in de demo zijn verzonnen. Brievie geeft geen juridisch of financieel advies; kijk bij een belangrijke datum altijd zelf in de brief.
 >
 > Brievie is vrije software (AGPL). De broncode staat op GitHub.
 
 ### Description EN
 
-> Brievie works only with a Brievie server that you run yourself, at home or at the office. Without that server the
-> app has nothing to show. More about the server and how to install it: brievie.com.
+> Brievie is the app for a Brievie server that you run yourself, at home or at the office. To scan real mail you need
+> that server. Don't have one yet? Tap "View demo" on the first screen and try the app with sample letters. Nothing is
+> sent or saved. More about the server and how to install it: brievie.com.
 >
 > Never forget a letter again.
 >
@@ -74,7 +76,7 @@ owner. Keep the claims below true: the app has no offline reading (no document c
 > - You can unpair at any time in the settings.
 >
 > Made for Dutch post: letters from the tax office, your municipality, your health insurer and other organisations.
-> Brievie gives no legal or financial advice; for an important date always check the letter itself.
+> The sample letters in the demo are made up. Brievie gives no legal or financial advice; for an important date always check the letter itself.
 >
 > Brievie is free software (AGPL). The source code is on GitHub.
 
@@ -137,5 +139,9 @@ ever exists.
 | Data on the device | Keychain (token, CA certificate, server addresses, `afterFirstUnlockThisDeviceOnly`); upload queue in the app's own storage, excluded from backup; `UserDefaults` for non-secret switches |
 
 The privacy policy page (https://brievie.com/nl/privacy/) mentions the app in one sentence. Add a short section
-"iPhone-app" that says: what the app stores on the phone, that calendar events and reminders stay on the phone, that
-the camera images go only to the paired server, and that nothing goes to the developer.
+"iPhone-app" that says: what the app stores on the phone, that deadline reminders are local notifications, that the
+calendar lives in the account the user picks (iCloud or "Op mijn iPhone"; Apple syncs an iCloud calendar), that the
+camera images go only to the paired server, and that nothing goes to the developer. Ready-made texts (NL and EN, plus
+a support page) are in the owner's `app-store-teksten.md`.
+
+Version note: `MARKETING_VERSION` is `0.1.0`. App Store Connect has no "What's New" field for a first version.
