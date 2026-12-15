@@ -40,7 +40,7 @@ struct PrivacySection: View {
             title, isPresented: isAsking, titleVisibility: .visible, presenting: model.privacyQuestion
         ) { question in
             Button(question == .makePrivate ? DocumentStrings.privacyMakePrivate : DocumentStrings.privacyMakePublic) {
-                Task { await model.answerPrivacy() }
+                Task { await model.answerPrivacy(question) }
             }
             Button(DocumentStrings.privacyCancel, role: .cancel) { model.privacyQuestion = nil }
         } message: { question in

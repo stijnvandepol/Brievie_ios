@@ -19,6 +19,8 @@ public final class DocumentsModel {
         case denied
         /// The device forbids the camera.
         case restricted
+        /// The demo scans nothing with the camera.
+        case demo
     }
 
     public private(set) var state: State = .loading
@@ -373,6 +375,8 @@ extension DocumentsModel {
             return true
         case .restricted:
             cameraNotice = .restricted
+        case .demo:
+            cameraNotice = .demo
         case .denied, .notDetermined:
             cameraNotice = .denied
         }

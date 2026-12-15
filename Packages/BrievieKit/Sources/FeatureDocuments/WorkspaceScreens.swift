@@ -16,6 +16,9 @@ public struct WorkspaceScreens {
     public let archiveScan: ScanFlowModel
     /// A viewer adds nothing.
     public let canAddDocuments: Bool
+    /// A task changed (ticked, assigned, a letter confirmed or trashed): the app follows (calendar, reminders) and
+    /// the tab badges are counted again. Screens made outside these models (the letter) call this one too.
+    public let tasksChanged: @MainActor () -> Void
     /// One scan flow per list: each pushes its preview on its own navigation stack.
     public let inboxScan: ScanFlowModel
     public let myPostScan: ScanFlowModel
@@ -30,13 +33,17 @@ public struct WorkspaceScreens {
         onRevoked: @escaping @MainActor () -> Void, onMissingPairing: @escaping @MainActor () -> Void
     ) {
         let tabs = WorkspaceTabsModel(documents: documents, onRevoked: onRevoked, onMissingPairing: onMissingPairing)
+        let tasksChanged: @MainActor () -> Void = { [weak tabs] in
+            onTasksChanged()
+            Task { await tabs?.refreshCounts() }
+        }
         func list(_ scope: DocumentsModel.Scope) -> DocumentsModel {
             let model = DocumentsModel(
                 documents: documents, scope: scope, uploads: uploads, canScan: canScan, camera: camera,
                 openSettings: openSettings, onRevoked: onRevoked, onMissingPairing: onMissingPairing
             )
             // A letter that goes to the trash or comes back takes its tasks along: the calendar and reminders follow.
-            model.onTasksChanged = onTasksChanged
+            model.onTasksChanged = tasksChanged
             model.onListChanged = { [weak model, weak tabs] in
                 guard let model, let tabs else { return }
                 if model.hasTrash { tabs.hasTrash = true }
@@ -53,6 +60,7 @@ public struct WorkspaceScreens {
             allPost?.tracksReading = supported
         }
         self.tabs = tabs
+        self.tasksChanged = tasksChanged
         self.inbox = inbox
         self.myPost = myPost
         self.allPost = allPost

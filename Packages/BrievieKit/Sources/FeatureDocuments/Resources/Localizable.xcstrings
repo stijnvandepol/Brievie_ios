@@ -5527,6 +5527,24 @@
         }
       }
     },
+    "scan.camera.demo": {
+      "comment": "Shown in the demo when the user wants to scan with the camera: the demo never asks for the camera.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The demo does not scan with the camera. Choose photos of a letter to see how it works."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In de demo scan je niet met de camera. Kies foto's van een brief om te zien hoe het werkt."
+          }
+        }
+      }
+    },
     "scan.camera.denied": {
       "comment": "Shown when camera access was refused and the user wanted to scan a letter.",
       "extractionState": "manual",

@@ -246,8 +246,9 @@ private struct WorkspaceScreen: View {
         let onTasksChanged: @MainActor () -> Void = { environment.tasksChanged(in: workspaceID) }
         let onRevoked: @MainActor () -> Void = { appModel.sessionRevoked(deviceID: connection.deviceID) }
         let onMissingPairing: @MainActor () -> Void = { appModel.connectionMissing() }
+        let camera: any ScanCameraAccess = environment.isDemo ? DemoScanCameraAccess() : LiveScanCameraAccess()
         _screens = State(initialValue: WorkspaceScreens(
-            documents: documents, uploads: environment.uploads, canScan: canEdit, camera: LiveScanCameraAccess(),
+            documents: documents, uploads: environment.uploads, canScan: canEdit, camera: camera,
             openSettings: openSystemSettings, onTasksChanged: onTasksChanged, onRevoked: onRevoked,
             onMissingPairing: onMissingPairing
         ))
@@ -268,7 +269,7 @@ private struct WorkspaceScreen: View {
                 documentID: documentID, documents: documents, canEdit: canEdit, appModel: appModel,
                 // Whichever list found the trash first: a letter opened from Taken or Blijft liggen (the Inbox's
                 // model, maybe not loaded yet) still offers "Verwijderen".
-                deviceID: deviceID, onTasksChanged: onTasksChanged,
+                deviceID: deviceID, onTasksChanged: screens.tasksChanged,
                 trashAvailable: screens.tabs.hasTrash || list.hasTrash,
                 onTrashed: { [list] id in Task { await list.didTrash(id) } },
                 onRead: { [list] in list.didRead(documentID) }

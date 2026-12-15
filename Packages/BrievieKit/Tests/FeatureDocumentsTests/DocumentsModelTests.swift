@@ -258,6 +258,16 @@ import Testing
         #expect(model.cameraNotice == .restricted)
     }
 
+    @Test func theDemoExplainsInsteadOfAskingForTheCamera() async throws {
+        camera.current = .demo
+        let model = try model()
+
+        #expect(await model.prepareScanner() == false)
+        #expect(model.cameraNotice == .demo)
+        #expect(camera.requests == 0)
+        #expect(await DemoScanCameraAccess().requestAccess() == false)
+    }
+
     // MARK: - Unreadable scans
 
     @Test func unreadableScansThatWereRemovedAreReportedOnce() async throws {

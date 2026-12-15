@@ -12,6 +12,8 @@ public enum ScanCameraStatus: Sendable, Equatable {
     case denied
     /// The device forbids camera use (Screen Time, MDM): the app's Settings cannot change it.
     case restricted
+    /// The demo: no scanner opens and no system question is asked; the screen explains instead.
+    case demo
 }
 
 /// The camera permission behind a seam, so that the documents model can be tested.
@@ -20,6 +22,15 @@ public protocol ScanCameraAccess {
     func status() -> ScanCameraStatus
     /// Shows the system permission prompt (once; afterwards it answers at once). `true` when access was granted.
     func requestAccess() async -> Bool
+}
+
+/// The demo's camera: it never asks the system, and says so.
+public struct DemoScanCameraAccess: ScanCameraAccess {
+    public init() {}
+
+    public func status() -> ScanCameraStatus { .demo }
+
+    public func requestAccess() async -> Bool { false }
 }
 
 #if os(iOS)

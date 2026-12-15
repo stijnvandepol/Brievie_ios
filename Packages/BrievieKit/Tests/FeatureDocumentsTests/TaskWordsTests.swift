@@ -42,6 +42,15 @@ import Testing
         #expect(!TaskWords.isLate(task()))
     }
 
+    @Test func aDoneTaskHasNoCountdownAndIsNotLate() {
+        let done = task(daysLeft: 3, deadline: "2026-12-18", completedAt: Date(timeIntervalSince1970: 1_000_000))
+        let doneLate = task(daysLeft: -3, deadline: "2026-11-18", completedAt: Date(timeIntervalSince1970: 1_000_000))
+        #expect(TaskWords.when(done, locale: dutch) == nil)
+        #expect(TaskWords.when(doneLate, locale: dutch) == nil)
+        #expect(!TaskWords.isLate(doneLate))
+        #expect(!TaskWords.accessibilityLabel(done, me: "Jij", locale: dutch).contains("Nog 3 dagen"))
+    }
+
     @Test func groupTitlesInOrder() {
         #expect([TaskGroup.overdue, .withinWeek, .later, .noDate].compactMap(TaskWords.groupTitle)
             == ["Te laat", "Binnen 7 dagen", "Later", "Zonder datum"])
