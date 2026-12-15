@@ -4,9 +4,10 @@ import Foundation
 /// The words of a task row in "Mijn taken" (spec S 6). The server counts the days and decides the group and the
 /// reason (Europe/Amsterdam); these only put them into words, in the user's language and region.
 enum TaskWords {
-    /// "Vandaag", "Morgen", "Nog 5 dagen (1 dec)", "3 dagen te laat (18 nov)"; `nil` without a date.
+    /// "Vandaag", "Morgen", "Nog 5 dagen (1 dec)", "3 dagen te laat (18 nov)"; `nil` without a date, and for a task that is
+    /// done (no countdown for something that is finished; "Afgevinkt op" says it).
     static func when(_ task: WorkspaceTask, locale: Locale = .autoupdatingCurrent) -> String? {
-        guard let deadline = task.deadline, let daysLeft = task.daysLeft else { return nil }
+        guard !task.isDone, let deadline = task.deadline, let daysLeft = task.daysLeft else { return nil }
         let date = day(deadline, locale: locale)
         switch daysLeft {
         case 0: return DocumentStrings.taskToday
@@ -16,9 +17,9 @@ enum TaskWords {
         }
     }
 
-    /// Past the deadline by the server's today.
+    /// Past the deadline by the server's today; never for a done task.
     static func isLate(_ task: WorkspaceTask) -> Bool {
-        (task.daysLeft ?? 0) < 0
+        !task.isDone && (task.daysLeft ?? 0) < 0
     }
 
     static func groupTitle(_ group: TaskGroup) -> String? {
