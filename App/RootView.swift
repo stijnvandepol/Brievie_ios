@@ -268,7 +268,7 @@ private struct WorkspaceScreen: View {
                 documentID: documentID, documents: documents, canEdit: canEdit, appModel: appModel,
                 // Whichever list found the trash first: a letter opened from Taken or Blijft liggen (the Inbox's
                 // model, maybe not loaded yet) still offers "Verwijderen".
-                deviceID: deviceID, onTasksChanged: onTasksChanged,
+                deviceID: deviceID, onTasksChanged: screens.tasksChanged,
                 trashAvailable: screens.tabs.hasTrash || list.hasTrash,
                 onTrashed: { [list] id in Task { await list.didTrash(id) } },
                 onRead: { [list] in list.didRead(documentID) }
