@@ -24,7 +24,9 @@ struct DemoRootView: View {
     var body: some View {
         // Above the screens, not an inset over them: the navigation bar then starts below the banner.
         VStack(spacing: 0) {
-            DemoBanner(stop: stop)
+            if !DemoOptions.hidesBanner() {
+                DemoBanner(stop: stop)
+            }
             PairedScreen(
                 appModel: demo.session.appModel, environment: demo.environment, connection: demo.session.connection
             )

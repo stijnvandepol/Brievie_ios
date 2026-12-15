@@ -83,6 +83,8 @@ reviewer is not surprised. Screenshots are needed for iPhone 6.9" and, because t
 
 ## Review notes (App Store Connect, "Notes")
 
+Screenshots without the demo banner: launch the demo with `-BrievieHideDemoBanner YES` (the way out is then "Ontkoppelen" in Settings); it changes nothing for a paired app or a normal demo.
+
 This repository is public: the pairing link, code and demo address go only into App Store Connect, never into this file.
 
 > Brievie is the companion app of a self-hosted server (open source, https://github.com/stijnvandepol/Brievie_host).
