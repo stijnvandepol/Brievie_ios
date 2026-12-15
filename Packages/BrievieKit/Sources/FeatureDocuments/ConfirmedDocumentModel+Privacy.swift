@@ -32,9 +32,10 @@ extension ConfirmedDocumentModel {
     }
 
     /// Sends the question's answer; the shares the letter has stay. The letter loads again so every mark is the
-    /// server's.
-    public func answerPrivacy() async {
-        guard let question = privacyQuestion else { return }
+    /// server's. The dialog closes (and clears `privacyQuestion`) the moment a button is tapped, before this runs:
+    /// the screen therefore hands over the question it was showing.
+    public func answerPrivacy(_ asked: PrivacyQuestion? = nil) async {
+        guard let question = asked ?? privacyQuestion else { return }
         privacyQuestion = nil
         let id = detail.summary.id
         do {

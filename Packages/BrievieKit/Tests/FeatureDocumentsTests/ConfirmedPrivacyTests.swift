@@ -87,6 +87,20 @@ import Testing
         #expect(model.privacyError == nil)
     }
 
+    @Test func theAnswerHoldsWhenTheDialogAlreadyClearedTheQuestion() async throws {
+        let model = try model(Self.detail(isPrivate: false))
+        let id = model.detail.summary.id
+        server.onDetail { _, _ in Self.detail(isPrivate: true, readers: ["Jij"]) }
+
+        model.askPrivacy(.makePrivate)
+        // A tap on a button of the dialog closes it first: the question is gone when the answer is sent.
+        model.privacyQuestion = nil
+        await model.answerPrivacy(.makePrivate)
+
+        #expect(server.calls.contains(.setVisibility(Self.url, id, isPrivate: true, [Self.shared])))
+        #expect(model.privacyLine == "Privé voor Jij")
+    }
+
     @Test func notMeerPriveRefusedSaysWhoMay() async throws {
         let model = try model(Self.detail(isPrivate: true, canMakePublic: true))
         server.onSetVisibility { _, _, _, _ in throw ServerError.other("cannot_make_public") }
