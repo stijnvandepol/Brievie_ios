@@ -214,6 +214,7 @@ public final class ScanFlowModel {
         case .tooLarge: DocumentStrings.tooLarge
         case .diskFull: DocumentStrings.diskFull
         case .writeFailed: DocumentStrings.scanFailed
+        case .demo: DocumentStrings.scanInDemo
         }
     }
 }

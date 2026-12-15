@@ -73,6 +73,240 @@
         }
       }
     },
+    "demo.doctor.summary": {
+      "comment": "Demo: plain-language explanation of the doctor letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your doctor asks you to book a check-up. Call the practice on a weekday between 8 and 10 a.m."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De huisarts vraagt je om een controleafspraak te maken. Bel de praktijk op een werkdag tussen 8 en 10 uur."
+          }
+        }
+      }
+    },
+    "demo.doctor.task": {
+      "comment": "Demo: task of the doctor letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call the doctor to book a check-up"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bel de huisarts voor een controleafspraak"
+          }
+        }
+      }
+    },
+    "demo.energy.summary": {
+      "comment": "Demo: plain-language explanation of the energy letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is your yearly energy statement. You used more than you paid, so you have to pay €148.20 extra."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is de jaarafrekening van je energie. Je hebt meer gebruikt dan je betaald hebt, dus je moet € 148,20 bijbetalen."
+          }
+        }
+      }
+    },
+    "demo.energy.task": {
+      "comment": "Demo: task of the energy letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay the extra amount on the yearly statement"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betaal de bijbetaling van de jaarafrekening"
+          }
+        }
+      }
+    },
+    "demo.label.health": {
+      "comment": "Demo: label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zorg"
+          }
+        }
+      }
+    },
+    "demo.label.home": {
+      "comment": "Demo: label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wonen"
+          }
+        }
+      }
+    },
+    "demo.label.tax": {
+      "comment": "Demo: label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tax"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belasting"
+          }
+        }
+      }
+    },
+    "demo.person.me": {
+      "comment": "Demo: the signed-in member, named by role.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jij"
+          }
+        }
+      }
+    },
+    "demo.person.partner": {
+      "comment": "Demo: a second person of the household, named by role.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partner"
+          }
+        }
+      }
+    },
+    "demo.tax.summary": {
+      "comment": "Demo: plain-language explanation of the tax letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is an income tax assessment. You have to pay €312.40. If you disagree, you can object within six weeks."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is een aanslag inkomstenbelasting. Je moet € 312,40 betalen. Je kunt binnen zes weken bezwaar maken als je het er niet mee eens bent."
+          }
+        }
+      }
+    },
+    "demo.tax.task": {
+      "comment": "Demo: task of the tax letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay the income tax assessment"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betaal de aanslag inkomstenbelasting"
+          }
+        }
+      }
+    },
+    "demo.waste.summary": {
+      "comment": "Demo: plain-language explanation of the waste calendar letter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The municipality sends next year's waste calendar. You don't have to do anything."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gemeente stuurt de afvalkalender voor volgend jaar. Je hoeft niets te doen."
+          }
+        }
+      }
+    },
+    "demo.workspace.name": {
+      "comment": "Demo: name of the one workspace.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example household"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeldhuishouden"
+          }
+        }
+      }
+    },
     "error.generic": {
       "comment": "Generic error; never shows server diagnostics.",
       "extractionState": "manual",

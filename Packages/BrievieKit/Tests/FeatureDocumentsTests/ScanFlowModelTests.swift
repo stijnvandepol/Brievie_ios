@@ -183,7 +183,8 @@ import Testing
         (.tooLarge, DocumentStrings.tooLarge),
         (.tooManyPages, DocumentStrings.tooManyPages),
         (.writeFailed, DocumentStrings.scanFailed),
-        (.noPages, DocumentStrings.noPages)
+        (.noPages, DocumentStrings.noPages),
+        (.demo, DocumentStrings.scanInDemo)
     ])
     func queueErrorsBecomeDutchMessages(error: UploadQueueError, message: String) async {
         queue.failEnqueue(with: error)

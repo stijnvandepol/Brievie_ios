@@ -8,7 +8,8 @@ controleert wat eruit komt (afzender, datum, deadline, labels, taken).
 
 **De app werkt alleen samen met een Brievie-server die je zelf draait.** Die staat in
 [Brievie_host](https://github.com/stijnvandepol/Brievie_host); meer over het project op
-[brievie.com](https://brievie.com). Zonder server kan de app niet koppelen en niets tonen.
+[brievie.com](https://brievie.com). Zonder server kan de app niet koppelen; wel kun je op het koppelscherm "Demo bekijken" tikken: de app draait dan met
+voorbeeldbrieven in het geheugen van de telefoon (geen netwerk, geen Keychain, niets bewaard).
 
 Vereist:
 
@@ -18,6 +19,7 @@ Vereist:
 
 ## Wat er nu werkt
 
+- Demo bekijken (koppelscherm): de hele app op fictieve brieven, met een banner "Demo" en een knop om te stoppen.
 - Koppelen met een QR-code of een link van de webpagina van de server.
 - Werkruimtes van de server tonen.
 - Post toevoegen: scannen met de documentscanner of foto's kiezen. De tekst wordt op de telefoon herkend

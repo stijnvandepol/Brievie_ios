@@ -32,7 +32,16 @@ extension DocumentStrings {
     static let scanDiscard = String(localized: "scan.discard.confirm", defaultValue: "Weggooien", bundle: .module)
 
     /// The strings of this part by catalog key, for the parity test (merged into `all`).
+    /// Saving a scan in the demo: nothing is kept or sent.
+    static let scanInDemo = String(
+        localized: "scan.error.demo",
+        defaultValue: """
+            In de demo wordt je scan niet bewaard of verstuurd. Koppel je eigen server om echt post te scannen.
+            """,
+        bundle: .module
+    )
     static let scanPreview: [String: String] = [
+        "scan.error.demo": scanInDemo,
         "scan.preview.intro": scanPreviewIntro,
         "scan.turn": scanTurn,
         "scan.turn.label": scanTurnLabelFormat,

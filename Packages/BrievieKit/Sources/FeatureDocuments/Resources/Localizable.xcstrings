@@ -5653,6 +5653,24 @@
         }
       }
     },
+    "scan.error.demo": {
+      "comment": "Shown in the demo when a scan is saved: nothing is kept or sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the demo your scan is not saved or sent. Pair your own server to scan real post."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In de demo wordt je scan niet bewaard of verstuurd. Koppel je eigen server om echt post te scannen."
+          }
+        }
+      }
+    },
     "scan.error.diskFull": {
       "comment": "Phone storage is full.",
       "extractionState": "manual",
