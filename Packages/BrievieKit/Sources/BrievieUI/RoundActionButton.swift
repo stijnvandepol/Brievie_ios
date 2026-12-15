@@ -27,7 +27,7 @@ public struct RoundActionButton: View {
                     circle(size: 44)
                     Text(title)
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(isEnabled ? .primary : .secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
                 }
@@ -37,7 +37,7 @@ public struct RoundActionButton: View {
                     circle(size: diameter)
                     Text(title)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(isEnabled ? .primary : .secondary)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -45,7 +45,6 @@ public struct RoundActionButton: View {
             }
         }
         .buttonStyle(.plain)
-        .opacity(isEnabled ? 1 : 0.4)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText ?? title)
         .accessibilityAddTraits(.isButton)
@@ -54,9 +53,13 @@ public struct RoundActionButton: View {
     private func circle(size: CGFloat) -> some View {
         Image(systemName: systemImage)
             .font(.title3.weight(.semibold))
-            .foregroundStyle(BrievieColor.onBrand)
+            .foregroundStyle(isEnabled ? AnyShapeStyle(BrievieColor.onBrand) : AnyShapeStyle(.secondary))
             .frame(width: size, height: size)
-            .background(BrievieColor.brand, in: Circle())
+            // Not dimmed: a faded button vanishes in dark mode. Grey, with a secondary icon and label, still reads.
+            .background(
+                isEnabled ? AnyShapeStyle(BrievieColor.brand) : AnyShapeStyle(Color(.tertiarySystemFill)),
+                in: Circle()
+            )
     }
 }
 

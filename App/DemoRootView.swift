@@ -39,8 +39,8 @@ struct DemoRootView: View {
     }
 }
 
-/// "Demo": always visible while the demo runs, with the way out. At the largest text sizes the button goes under
-/// the text.
+/// "Demo": always visible while the demo runs, with the way out. The text stops growing at `xxxLarge`, so the
+/// banner never takes half the screen.
 private struct DemoBanner: View {
     let stop: () -> Void
 
@@ -71,5 +71,8 @@ private struct DemoBanner: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.systemYellow).opacity(0.3).ignoresSafeArea(edges: .top))
         .overlay(alignment: .bottom) { Divider() }
+        // Always-visible chrome: at the accessibility sizes it would take half the screen and stands outside the
+        // scrolling content. The screens below still follow the user's size in full.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }

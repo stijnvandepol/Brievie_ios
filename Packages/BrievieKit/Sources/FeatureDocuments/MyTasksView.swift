@@ -14,6 +14,7 @@ public struct MyTasksView<Destination: View>: View {
     private let destination: (UUID) -> Destination
     @State private var openedLetter: LetterLink?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     public init(
         model: MyTasksModel, trashList: DocumentsModel? = nil, @ViewBuilder destination: @escaping (UUID) -> Destination
@@ -59,6 +60,10 @@ public struct MyTasksView<Destination: View>: View {
                 Section { ErrorBanner(DocumentStrings.myTasksNotSupported, style: .warning) }
             case .loaded:
                 if model.tab == .open { openTasks } else { doneTasks }
+            }
+            // At the largest text sizes the explanation would fill a screen before the first task: it moves below.
+            if typeSize.isAccessibilitySize {
+                Section { description }
             }
         }
         .listStyle(.insetGrouped)
@@ -116,14 +121,14 @@ public struct MyTasksView<Destination: View>: View {
 
     /// What the screen is for, and what keeps a member from acting or seeing everything.
     @ViewBuilder private var intro: some View {
-        Section {
-            Text(model.description)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if let notice = model.viewerNotice { ErrorBanner(notice, style: .warning) }
-            if let notice = model.noPersonNotice { ErrorBanner(notice, style: .warning) }
-            if let error = model.actionError { ErrorBanner(error) }
+        let hasNotice = model.viewerNotice != nil || model.noPersonNotice != nil || model.actionError != nil
+        if !typeSize.isAccessibilitySize || hasNotice {
+            Section {
+                if !typeSize.isAccessibilitySize { description }
+                if let notice = model.viewerNotice { ErrorBanner(notice, style: .warning) }
+                if let notice = model.noPersonNotice { ErrorBanner(notice, style: .warning) }
+                if let error = model.actionError { ErrorBanner(error) }
+            }
         }
         if let waiting = model.waitingLine {
             Section {
@@ -136,6 +141,13 @@ public struct MyTasksView<Destination: View>: View {
                 }
             }
         }
+    }
+
+    private var description: some View {
+        Text(model.description)
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private var pickers: some View {
