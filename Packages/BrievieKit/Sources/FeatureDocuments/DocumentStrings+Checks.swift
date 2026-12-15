@@ -44,6 +44,11 @@ extension DocumentStrings {
         defaultValue: "De camera is op dit toestel uitgeschakeld. Kies foto's van de brief.",
         bundle: .module
     )
+    static let cameraDemo = String(
+        localized: "scan.camera.demo",
+        defaultValue: "In de demo scan je niet met de camera. Kies foto's van een brief om te zien hoe het werkt.",
+        bundle: .module
+    )
     static let openSettings = String(
         localized: "scan.camera.openSettings",
         defaultValue: "Open Instellingen",

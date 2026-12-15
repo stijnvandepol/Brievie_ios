@@ -29,6 +29,8 @@ struct AppEnvironment {
     let reminderRouter: ReminderRouter
     /// Where every call of the paired app reports a 401 `not_authenticated`: ends the session at once.
     let revocations: RevocationRelay
+    /// The demo runs on this environment: no camera question, an explanation instead.
+    let isDemo: Bool
 
     /// - Parameters:
     ///   - shared: what `AppModel` shares (it clears the calendar switches, the current workspace and the reminders
@@ -57,7 +59,7 @@ struct AppEnvironment {
             ),
             calendarSettings: calendar.settings, calendarSync: calendar.sync, workspaceNames: calendar.workspaceNames,
             currentWorkspace: shared.currentWorkspace, reminders: shared.reminders,
-            reminderRouter: shared.reminderRouter, revocations: shared.revocations
+            reminderRouter: shared.reminderRouter, revocations: shared.revocations, isDemo: false
         )
     }
 
@@ -72,7 +74,7 @@ struct AppEnvironment {
             launchFlag: InMemoryLaunchFlag(hasLaunchedBefore: true), uploads: session.uploads,
             resumeUploads: {}, unpairing: session.unpairing, calendarSettings: nil, calendarSync: nil,
             workspaceNames: WorkspaceNames(), currentWorkspace: InMemoryCurrentWorkspaceStore(), reminders: nil,
-            reminderRouter: ReminderRouter(), revocations: revocations
+            reminderRouter: ReminderRouter(), revocations: revocations, isDemo: true
         )
     }
 

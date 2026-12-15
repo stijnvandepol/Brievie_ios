@@ -127,6 +127,8 @@ struct DocumentsList<Destination: View, Compare: View>: View {
                     )
                 case .restricted:
                     ErrorBanner(DocumentStrings.cameraRestricted, style: .warning)
+                case .demo:
+                    ErrorBanner(DocumentStrings.cameraDemo, style: .warning)
                 case nil:
                     EmptyView()
                 }

@@ -246,8 +246,9 @@ private struct WorkspaceScreen: View {
         let onTasksChanged: @MainActor () -> Void = { environment.tasksChanged(in: workspaceID) }
         let onRevoked: @MainActor () -> Void = { appModel.sessionRevoked(deviceID: connection.deviceID) }
         let onMissingPairing: @MainActor () -> Void = { appModel.connectionMissing() }
+        let camera: any ScanCameraAccess = environment.isDemo ? DemoScanCameraAccess() : LiveScanCameraAccess()
         _screens = State(initialValue: WorkspaceScreens(
-            documents: documents, uploads: environment.uploads, canScan: canEdit, camera: LiveScanCameraAccess(),
+            documents: documents, uploads: environment.uploads, canScan: canEdit, camera: camera,
             openSettings: openSystemSettings, onTasksChanged: onTasksChanged, onRevoked: onRevoked,
             onMissingPairing: onMissingPairing
         ))

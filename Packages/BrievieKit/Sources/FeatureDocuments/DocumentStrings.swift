@@ -380,6 +380,7 @@ extension DocumentStrings {
         "review.done.taskLine": taskLineFormat,
         "scan.camera.denied": cameraDenied,
         "scan.camera.restricted": cameraRestricted,
+        "scan.camera.demo": cameraDemo,
         "scan.camera.openSettings": openSettings,
         "documents.scope.inbox": scopeInbox,
         "documents.scope.all": scopeAll,
