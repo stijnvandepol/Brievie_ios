@@ -25,6 +25,7 @@
 		A5D1EA6800F994EBAB91506A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCC4F2726ED10E34A3AC655A /* RootView.swift */; };
 		C16DB6D9C71F7C269166A37C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E3FA1EBBB83ED17D21713F65 /* InfoPlist.xcstrings */; };
 		C58ADCFC8218ED0056055571 /* FeatureDocuments in Frameworks */ = {isa = PBXBuildFile; productRef = 4162F1BA747D86D87F7DAE89 /* FeatureDocuments */; };
+		E32888455DF3648E35474485 /* DemoRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1796E103F412539095171C /* DemoRootView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +50,7 @@
 		A9FEAE58BC8EBAF00AAF0B5E /* BrievieKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BrievieKit; path = Packages/BrievieKit; sourceTree = SOURCE_ROOT; };
 		B4F6BE680787E48C18B0CD7C /* Brievie.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Brievie.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B735A440B27F3B7DAB841F52 /* BrievieTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BrievieTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC1796E103F412539095171C /* DemoRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoRootView.swift; sourceTree = "<group>"; };
 		DCC4F2726ED10E34A3AC655A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		DF9ABFEF409F70E0452C97CC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E3FA1EBBB83ED17D21713F65 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -107,6 +109,7 @@
 				F7EDD481B988C592B8AB5985 /* AppEnvironment.swift */,
 				2764E1ACC49558A4678F3A6C /* Assets.xcassets */,
 				8DBF496F60D6A8E9350BE5C1 /* BrievieApp.swift */,
+				BC1796E103F412539095171C /* DemoRootView.swift */,
 				DF9ABFEF409F70E0452C97CC /* Info.plist */,
 				E3FA1EBBB83ED17D21713F65 /* InfoPlist.xcstrings */,
 				5980CF85820FFDF8E486834C /* Localizable.xcstrings */,
@@ -257,6 +260,7 @@
 				4C22FAE982A05F6C1812CC3D /* AppDelegate.swift in Sources */,
 				10638E1F3ADCC18E5E4BC16B /* AppEnvironment.swift in Sources */,
 				83849713F5D0AE0BB469B866 /* BrievieApp.swift in Sources */,
+				E32888455DF3648E35474485 /* DemoRootView.swift in Sources */,
 				1EFB106964A887B3CBD23CE9 /* LockView.swift in Sources */,
 				76A15A038AD7CD336F6DBEC4 /* PrivacyCoverWindow.swift in Sources */,
 				A5D1EA6800F994EBAB91506A /* RootView.swift in Sources */,

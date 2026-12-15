@@ -90,6 +90,42 @@
         }
       }
     },
+    "pairing.demo": {
+      "comment": "Button on the pairing screen: opens the demo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View demo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo bekijken"
+          }
+        }
+      }
+    },
+    "pairing.demo.hint": {
+      "comment": "Under the demo button, and its VoiceOver hint.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No server or pairing code? Try the app with sample letters. Nothing is sent."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen server of koppelcode? Bekijk de app met voorbeeldbrieven. Er wordt niets verstuurd."
+          }
+        }
+      }
+    },
     "pairing.error.connectionLost": {
       "comment": "Connection dropped after the code was sent.",
       "extractionState": "manual",

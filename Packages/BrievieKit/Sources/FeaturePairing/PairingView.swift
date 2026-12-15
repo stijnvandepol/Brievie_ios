@@ -11,16 +11,21 @@ public struct PairingView: View {
     private let notice: String?
     /// The link sheet is (about to be) shown: the scanner sheet closes, two sheets must not compete.
     private let closesScanner: Bool
+    /// Starts the demo with sample letters; `nil` hides the button.
+    private let onDemo: (@MainActor () -> Void)?
 
     @Environment(\.scenePhase) private var scenePhase
     @State private var showsManualEntry = false
     @State private var showsScanner = false
     @State private var manualText = ""
 
-    public init(model: PairingModel, notice: String?, closesScanner: Bool = false) {
+    public init(
+        model: PairingModel, notice: String?, closesScanner: Bool = false, onDemo: (@MainActor () -> Void)? = nil
+    ) {
         self.model = model
         self.notice = notice
         self.closesScanner = closesScanner
+        self.onDemo = onDemo
     }
 
     private var cameraIsUsable: Bool { model.camera == .scanning }
@@ -147,8 +152,26 @@ public struct PairingView: View {
                         showsManualEntry = true
                     }
                 }
+                demoButton
             }
             .padding(.horizontal, -16)
+        }
+    }
+
+    /// "Demo bekijken": the app with sample letters, for anyone without a server (and for App Review).
+    @ViewBuilder private var demoButton: some View {
+        if let onDemo {
+            Divider()
+                .padding(.vertical, 4)
+            SecondaryButton(String(localized: "pairing.demo", bundle: .module), action: onDemo)
+                .disabled(isPairing)
+                .accessibilityHint(Text("pairing.demo.hint", bundle: .module))
+            Text("pairing.demo.hint", bundle: .module)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
         }
     }
 

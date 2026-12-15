@@ -14,6 +14,8 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     /// The pairing whose screens are in the view tree (also while locked); `nil` until the first unlock.
     @State private var shownConnection: ServerConnection?
+    /// The demo with sample letters, while it runs. It has its own app model; this one stays unpaired.
+    @State private var demo: ActiveDemo?
     /// The sheet of a `brievie://server` link. Made by `BrievieApp`, which also asks it for the privacy cover.
     let linkModel: ServerLinkModel
 
@@ -33,7 +35,7 @@ struct RootView: View {
             // Queued scans go out as soon as there is a usable pairing (at launch, after pairing again).
             .onChange(of: isReady, initial: true) { _, ready in
                 if ready {
-                    Task { await environment.uploads.resume() }
+                    Task { await environment.resumeUploads() }
                 }
             }
             // A deadline in the calendar links to `brievie://task/<id>`. That link (and any other that is not a
@@ -46,6 +48,8 @@ struct RootView: View {
             }
             .onChange(of: appModel.state) { _, state in
                 linkModel.appStateChanged(state)
+                // A real pairing (from a link) replaces the demo.
+                if case .unpaired = state {} else { demo = nil }
             }
             .sheet(isPresented: Binding(
                 get: { linkModel.presentation != nil },
@@ -67,10 +71,12 @@ struct RootView: View {
     /// is half filled in must survive a trip to another app. (Its sheets close themselves when the scene
     /// leaves the foreground, so nothing of it shows above the lock.)
     @ViewBuilder private var content: some View {
-        if case .unpaired(let notice) = appModel.state {
+        if let demo, case .unpaired = appModel.state {
+            DemoRootView(demo: demo, stop: { self.demo = nil })
+        } else if case .unpaired(let notice) = appModel.state {
             PairingScreen(
                 appModel: appModel, environment: environment, notice: notice,
-                closesScanner: linkModel.presentation != nil
+                closesScanner: linkModel.presentation != nil, onDemo: startDemo
             )
         } else {
             ZStack {
@@ -92,6 +98,12 @@ struct RootView: View {
         }
     }
 
+    /// "Demo bekijken". The demo needs nothing from the server, the Keychain or the camera; when it cannot start
+    /// (it always can), the pairing screen simply stays.
+    private func startDemo() {
+        demo = try? ActiveDemo()
+    }
+
     private var isLocked: Bool { appModel.state == .locked }
 
     private var isReady: Bool {
@@ -104,8 +116,12 @@ private struct PairingScreen: View {
     @State private var model: PairingModel
     private let notice: String?
     private let closesScanner: Bool
+    private let onDemo: @MainActor () -> Void
 
-    init(appModel: AppModel, environment: AppEnvironment, notice: String?, closesScanner: Bool) {
+    init(
+        appModel: AppModel, environment: AppEnvironment, notice: String?, closesScanner: Bool,
+        onDemo: @escaping @MainActor () -> Void
+    ) {
         _model = State(initialValue: PairingModel(
             service: PairingService(server: environment.server, store: environment.store),
             camera: LiveCameraAccess(),
@@ -115,15 +131,16 @@ private struct PairingScreen: View {
         ))
         self.notice = notice
         self.closesScanner = closesScanner
+        self.onDemo = onDemo
     }
 
     var body: some View {
-        PairingView(model: model, notice: notice, closesScanner: closesScanner)
+        PairingView(model: model, notice: notice, closesScanner: closesScanner, onDemo: onDemo)
     }
 }
 
 /// The paired app: the screens of the current workspace, with the settings under "Meer".
-private struct PairedScreen: View {
+struct PairedScreen: View {
     @State private var model: WorkspacesModel
     private let appModel: AppModel
     private let environment: AppEnvironment
@@ -136,23 +153,29 @@ private struct PairedScreen: View {
             server: environment.server,
             appModel: appModel,
             unpairing: environment.unpairing,
-            calendar: WorkspaceCalendar(
-                sync: environment.calendarSync,
-                settings: environment.calendarSettings,
-                openSettings: openSystemSettings,
-                // The switches sync themselves after this (`CalendarSettingModel.refresh()`).
-                didLoad: { rows in
-                    environment.workspaceNames.replace(
-                        with: Dictionary(rows.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
-                    )
-                }
-            ),
+            calendar: Self.calendar(of: environment),
             currentWorkspace: environment.currentWorkspace,
-            reminders: WorkspaceReminders(reminders: environment.reminders, openSettings: openSystemSettings)
+            reminders: environment.reminders.map {
+                WorkspaceReminders(reminders: $0, openSettings: openSystemSettings)
+            }
         ))
         self.appModel = appModel
         self.environment = environment
         self.connection = connection
+    }
+
+    /// The calendar switches; none in the demo, which writes no calendar.
+    private static func calendar(of environment: AppEnvironment) -> WorkspaceCalendar? {
+        guard let sync = environment.calendarSync, let settings = environment.calendarSettings else { return nil }
+        return WorkspaceCalendar(
+            sync: sync, settings: settings, openSettings: openSystemSettings,
+            // The switches sync themselves after this (`CalendarSettingModel.refresh()`).
+            didLoad: { rows in
+                environment.workspaceNames.replace(
+                    with: Dictionary(rows.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+                )
+            }
+        )
     }
 
     var body: some View {

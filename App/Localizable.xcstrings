@@ -19,6 +19,78 @@
         }
       }
     },
+    "demo.banner.message": {
+      "comment": "Demo banner: what the demo is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample letters. Nothing is sent or saved."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeldbrieven. Er wordt niets verstuurd of bewaard."
+          }
+        }
+      }
+    },
+    "demo.banner.stop": {
+      "comment": "Demo banner: button that ends the demo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop demo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop demo"
+          }
+        }
+      }
+    },
+    "demo.banner.stop.hint": {
+      "comment": "Demo banner: VoiceOver hint of the stop button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closes the demo. Then you can pair your own server."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sluit de demo. Daarna kun je je eigen server koppelen."
+          }
+        }
+      }
+    },
+    "demo.banner.title": {
+      "comment": "Demo banner: title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo"
+          }
+        }
+      }
+    },
     "lock.subtitle": {
       "extractionState": "manual",
       "localizations": {

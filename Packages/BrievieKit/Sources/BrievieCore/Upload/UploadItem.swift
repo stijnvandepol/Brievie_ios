@@ -78,4 +78,6 @@ public enum UploadQueueError: Error, Equatable {
     case tooLarge
     case diskFull
     case writeFailed
+    /// The demo does not keep or send scans.
+    case demo
 }

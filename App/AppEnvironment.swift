@@ -9,18 +9,22 @@ struct AppEnvironment {
     let server: any BrievieServer
     let documents: any DocumentServer
     let launchFlag: any LaunchFlag
-    let uploads: UploadCoordinator
+    let uploads: any UploadQueue
+    /// Sends what waits in the queue (at launch, after pairing). Nothing in the demo.
+    let resumeUploads: @Sendable () async -> Void
     /// "Ontkoppelen": the live server, the upload queue and the calendar switches.
     let unpairing: Unpairing
-    let calendarSettings: any CalendarSettings
+    /// `nil` in the demo, which writes no calendar.
+    let calendarSettings: (any CalendarSettings)?
     /// Deadlines in a calendar per workspace, on this phone.
-    let calendarSync: CalendarSync
+    let calendarSync: CalendarSync?
     /// The names of the workspaces loaded last: the calendars are named after them.
     let workspaceNames: WorkspaceNames
     /// Which workspace the inbox showed last, per pairing; shared with `AppModel`, which forgets it with the pairing.
     let currentWorkspace: any CurrentWorkspaceStore
     /// Deadline reminders on this phone; shared with `AppModel`, which forgets them with the pairing.
-    let reminders: DeadlineReminders
+    /// `nil` in the demo, which schedules no notification.
+    let reminders: DeadlineReminders?
     /// The reminder the user tapped, until the paired app showed it; the app delegate sets it.
     let reminderRouter: ReminderRouter
     /// Where every call of the paired app reports a 401 `not_authenticated`: ends the session at once.
@@ -47,6 +51,7 @@ struct AppEnvironment {
         Task { await uploads.run() }
         return AppEnvironment(
             store: store, server: server, documents: server, launchFlag: UserDefaultsLaunchFlag(), uploads: uploads,
+            resumeUploads: { await uploads.resume() },
             unpairing: Unpairing(
                 server: server, uploads: uploads, calendarSettings: calendar.settings, calendarSync: calendar.sync
             ),
@@ -56,12 +61,29 @@ struct AppEnvironment {
         )
     }
 
+    /// The demo: the sample letters on in-memory servers. No Keychain, no network, no calendar, no notification,
+    /// nothing on disk. The paired app runs on it unchanged.
+    @MainActor
+    static func demo(_ session: DemoSession) -> AppEnvironment {
+        let revocations = RevocationRelay()
+        revocations.connect { [model = session.appModel] deviceID in await model.sessionRevoked(deviceID: deviceID) }
+        return AppEnvironment(
+            store: session.store, server: session.server, documents: session.documents,
+            launchFlag: InMemoryLaunchFlag(hasLaunchedBefore: true), uploads: session.uploads,
+            resumeUploads: {}, unpairing: session.unpairing, calendarSettings: nil, calendarSync: nil,
+            workspaceNames: WorkspaceNames(), currentWorkspace: InMemoryCurrentWorkspaceStore(), reminders: nil,
+            reminderRouter: ReminderRouter(), revocations: revocations
+        )
+    }
+
     /// After a confirm or a ticked task in `workspace`: its calendar and the reminders follow.
     func tasksChanged(in workspace: UUID) {
-        let sync = calendarSync
-        let reminders = reminders
-        Task { _ = await sync.sync(workspace: workspace) }
-        Task { await reminders.reschedule() }
+        if let sync = calendarSync {
+            Task { _ = await sync.sync(workspace: workspace) }
+        }
+        if let reminders {
+            Task { await reminders.reschedule() }
+        }
     }
 
     /// Scans waiting for upload. Not in a cache directory: the system may empty those.

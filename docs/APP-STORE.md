@@ -1,7 +1,7 @@
 # App Store submission texts
 
 Concept texts for App Store Connect. Nothing here is entered yet. Placeholders in `[square brackets]` are for the
-owner. Keep the claims below true: the app has no offline reading (no document cache) and no demo mode.
+owner. Keep the claims below true: the app has no offline reading (no document cache), and its demo mode runs on made-up letters in memory only (no network, no Keychain entry, nothing stored).
 
 ## Listing (Dutch is the primary language, English second)
 
@@ -90,13 +90,17 @@ This repository is public: the pairing link, code and demo address go only into 
 > scanning a QR code shown on that server's web page, then scans paper letters, which the server organises.
 >
 > HOW TO REVIEW
-> `[DEMO ACCESS: see the owner's choice below. One of:]`
-> A) `[Demo mode in the app: tap "Bekijk een voorbeeld" on the first screen.]`  (not built yet)
-> B) `[A demo server reachable from the internet at <address>, with a pairing link <brievie://server#...> and the
->    pairing code <code>, valid until <date>. Paste the link in Safari or tap it, then type the code.]`
->    Note: the server refuses pairing on its public route (`pair_at_home`), so the demo server must be one that
->    accepts pairing from the reviewer's network.
-> C) `[A screen recording of the full flow: pairing, scanning, review, confirming, settings.]`
+> No account, server or pairing code is needed. On the first screen tap "Demo bekijken" (English: "View demo").
+> The app then opens with four made-up letters (tax, doctor, energy, municipality) on an in-memory demo server. A
+> yellow "Demo" banner stays on top; its "Stop demo" button returns to the pairing screen. In the demo nothing
+> leaves the phone: there is no network call, no Keychain entry and nothing is stored.
+> Try: open the tax letter in the Inbox ("Controleer dit goed" marks the payment term the app is unsure about, with
+> "Waar staat dit?" showing the words in the letter), tap "Bevestigen"; open the letter from the doctor under "Mijn
+> post" and tap "Brief afhandelen"; the "Tasks"/"Taken" tab lists the deadlines; the plus button scans or imports a page, and
+> saving it explains that scans are not kept in the demo.
+> The letters are Dutch ("Built for Dutch post"); the app itself is Dutch and English.
+> Real use needs the owner's own Brievie server: pairing takes a one-time code that the server shows on its web page,
+> and the server refuses pairing from the internet (`pair_at_home`), so a review server is not offered.
 >
 > PERMISSIONS (all asked only when the feature is used)
 > - Camera: scanning the pairing QR code and the letters (document scanner).
